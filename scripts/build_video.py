@@ -106,7 +106,7 @@ def scene(dur):
     return deco
 
 
-@scene(15)
+@scene(13)
 def s1(d, img, t, dur):
     """문제: 공고가 바뀐다."""
     d.text((80, 92), "공고는 조용히 바뀐다", font=font(46, "Bold"), fill=WHITE)
@@ -130,7 +130,7 @@ def s1(d, img, t, dur):
         d.text((80, 640), "사람은 매번 원문을 다시 열어 눈으로 대조한다.", font=font(24), fill=MUTED)
 
 
-@scene(16)
+@scene(14)
 def s2(d, img, t, dur):
     d.text((80, 92), "사용자 한 명, 기준은 네 줄", font=font(44, "Bold"), fill=WHITE)
     a = fade(t, 0.4, 0.6)
@@ -148,7 +148,7 @@ def s2(d, img, t, dur):
         d.text((80, 620), "이 네 줄이 '무엇을 알릴지'를 정한다.", font=font(24), fill=MUTED)
 
 
-@scene(22)
+@scene(18)
 def s3(d, img, t, dur):
     d.text((80, 84), "한 이벤트가 지나가는 길", font=font(44, "Bold"), fill=WHITE)
     steps = [
@@ -175,7 +175,7 @@ def s3(d, img, t, dur):
                font=font(22), fill=MUTED)
 
 
-@scene(40)
+@scene(32)
 def s4(d, img, t, dur):
     d.text((56, 44), "정상 작동 — 공고 정정 (E1)", font=font(34, "Bold"), fill=WHITE)
     # 터미널
@@ -227,7 +227,7 @@ def s4(d, img, t, dur):
         d.text((90, 620), "근거: data/inbox/C-101_notice_v2.md 줄 7–9, 11", font=font(19), fill=(150, 165, 185))
 
 
-@scene(20)
+@scene(16)
 def s4b(d, img, t, dur):
     """대조표 다음에 오는 것 — 지금 할 일 Top 3."""
     d.text((56, 44), "대조표 다음 — 지금 할 일 Top 3", font=font(34, "Bold"), fill=WHITE)
@@ -278,7 +278,7 @@ def s4b(d, img, t, dur):
             y += 26
 
 
-@scene(14)
+@scene(11)
 def s4c(d, img, t, dur):
     """자동 평가 — 정확도와 오탐률."""
     d.text((56, 44), "자동 평가 — 정확도와 오탐률", font=font(34, "Bold"), fill=WHITE)
@@ -305,7 +305,7 @@ def s4c(d, img, t, dur):
         d.text((56, 520), "케이스·라벨·실행 스크립트가 모두 저장소에 있어 제3자가 같은 방식으로 다시 잴 수 있다.", font=font(19), fill=(150, 165, 185))
 
 
-@scene(24)
+@scene(22)
 def s5(d, img, t, dur):
     d.text((56, 44), "침묵과 보류 — 하지 않는 일", font=font(34, "Bold"), fill=WHITE)
     # 왼쪽: 침묵
@@ -336,7 +336,7 @@ def s5(d, img, t, dur):
                font=font(21), fill=MUTED)
 
 
-@scene(30)
+@scene(26)
 def s6(d, img, t, dur):
     d.text((56, 44), "통제 — 보내기 전에 멈춘다 (E8)", font=font(34, "Bold"), fill=WHITE)
     if t > 0.3:
@@ -368,7 +368,7 @@ def s6(d, img, t, dur):
         d.text((640, 600), "sent/ 폴더 없음 · approvals.jsonl 기록", font=font(17), fill=(220, 175, 175))
 
 
-@scene(16)
+@scene(14)
 def s7(d, img, t, dur):
     d.text((56, 44), "개인화 — 같은 공지, 선호만 바꾸면", font=font(34, "Bold"), fill=WHITE)
     pairs = [
@@ -388,7 +388,7 @@ def s7(d, img, t, dur):
         d.text((56, 520), "판단이 바뀌는 지점이 '사용자의 선호'라는 것을 실행 기록 E6·E7이 보여준다.", font=font(21), fill=MUTED)
 
 
-@scene(13)
+@scene(12)
 def s8(d, img, t, dur):
     d.text((56, 120), "마감지기", font=font(64, "Bold"), fill=WHITE)
     d.text((58, 210), "바뀐 것만 알리고, 바로 쓸 결과물을 남기고, 밖으로 나가기 전에 멈춘다.", font=font(24), fill=MUTED)

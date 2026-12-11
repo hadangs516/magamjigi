@@ -175,7 +175,7 @@ def build() -> None:
   <p class="tag">Magamjigi · 마감과 제출을 지키는 개인 에이전트</p>
   <p class="lead">공지와 일정이 바뀌었을 때, 묻지 않아도 알아차리고 <b>바로 쓸 수 있는 결과물</b>을 만들어 둡니다.
   바뀐 것이 없으면 아무 말도 하지 않고, 밖으로 나가는 행동은 승인 전에는 하지 않습니다.</p>
-  <p style="margin-top:18px"><a href="마감지기_시연영상.mp4" style="color:#8FD6FF">▶ 시연 영상 보기 (3분 30초)</a></p>
+  <p style="margin-top:18px"><a href="마감지기_시연영상.mp4" style="color:#8FD6FF">▶ 시연 영상 보기 (2분 58초)</a></p>
 </div></header>
 
 <section><div class="wrap">

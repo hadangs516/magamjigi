@@ -1,0 +1,20 @@
+{
+  "event": {
+    "event_id": "E3",
+    "kind": "notice_arrival",
+    "contest_id": "C-102",
+    "notice_path": "data/inbox/C-102_notice.md",
+    "received_at": "2026-12-10T11:02:00+09:00",
+    "source": "주최 안내 메일(푸른숲미디어센터)",
+    "note": "이미 제출을 마친 공모전의 안내 메일이 다시 왔다"
+  },
+  "gate": {
+    "should_agent": false,
+    "code": "already-closed",
+    "reason": "C-102 는 '제출완료' 상태입니다(이력: 2026-12-05).",
+    "evidence": [
+      "data/history.json#C-102"
+    ]
+  },
+  "profile": "/workspace/work/magamjigi/data/profile.yaml"
+}

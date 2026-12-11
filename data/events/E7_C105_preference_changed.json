@@ -1,0 +1,9 @@
+{
+  "event_id": "E7",
+  "kind": "personalization_replay",
+  "contest_id": "C-105",
+  "notice_path": "data/inbox/C-105_notice.md",
+  "received_at": "2026-12-11T09:20:00+09:00",
+  "source": "같은 공지 · 선호만 바꾼 재생(data/profiles/prize-agnostic.yaml)",
+  "note": "참가비 3만 원까지 낼 수 있다는 선호로 다시 판단"
+}

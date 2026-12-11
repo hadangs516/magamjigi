@@ -1,0 +1,14 @@
+{
+  "run_id": "20261211-202553-E1",
+  "event_id": "E1",
+  "contest_id": "C-101",
+  "gate_code": "notice-changed",
+  "gate_reason": "C-101 공지 원문이 보드 반영본과 다릅니다.",
+  "decision": "action",
+  "reason": "정정 공지로 마감일이 연기되고 제출물이 추가됐으며 이메일 주소가 변경되어 제출 준비에 실질적 영향이 있습니다. 업데이트된 마감표를 작성했습니다.",
+  "artifacts": [
+    "C-101_공지변경_마감표.md"
+  ],
+  "pending": [],
+  "error": ""
+}

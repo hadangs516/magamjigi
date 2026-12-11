@@ -1,0 +1,50 @@
+{
+  "updated_at": "2026-12-09T21:00:00+09:00",
+  "contests": [
+    {
+      "contest_id": "C-101",
+      "title": "제3회 전국 고교 데이터 아이디어 공모전",
+      "host": "미래데이터교육협회",
+      "deadline": "2026-12-14T23:59:00+09:00",
+      "requirements": [
+        "기획서 PDF 5쪽",
+        "이메일 제출"
+      ],
+      "eligibility": "전국 고등학생",
+      "prize": "대상 100만원",
+      "status": "준비중",
+      "notice_hash": "8a5a9c8349b870aeb027ae4dbc6ae287",
+      "source_notice": "data/inbox/C-101_notice_v1.md"
+    },
+    {
+      "contest_id": "C-102",
+      "title": "제7회 청소년 환경영상 공모전",
+      "host": "푸른숲미디어센터",
+      "deadline": "2026-12-05T18:00:00+09:00",
+      "requirements": [
+        "3분 이내 영상",
+        "유튜브 링크 제출"
+      ],
+      "eligibility": "만 13~19세",
+      "prize": "대상 200만원",
+      "status": "제출완료",
+      "notice_hash": "77c0cb385328cb30280189d906aed9d7",
+      "source_notice": "data/inbox/C-102_notice.md"
+    },
+    {
+      "contest_id": "C-106",
+      "title": "전국 고교 논술 공모전",
+      "host": "한빛교육재단",
+      "deadline": "2026-12-19T18:00:00+09:00",
+      "requirements": [
+        "원고지 15매",
+        "우편 또는 이메일"
+      ],
+      "eligibility": "전국 고등학생",
+      "prize": "대상 150만원",
+      "status": "준비중",
+      "notice_hash": "00a1b98a0a2e928495eebdb097e08faa",
+      "source_notice": "data/inbox/C-106_notice_v1.md"
+    }
+  ]
+}

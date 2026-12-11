@@ -1,0 +1,16 @@
+# 같은 사용자, 선호만 바꾼 판본 (개인화 비교용)
+# 달라진 점: 참가비 3만 원 이하는 낼 수 있다.
+
+user:
+  name: 민서
+  role: 고등학생 2학년 · 자연계
+  goal: 이번 학기 공모전 2건 이상 수상
+  timezone: Asia/Seoul
+
+preferences:
+  exclude_if:
+    - 만 18세 이상만 참가할 수 있는 공모전
+    - 생성형 AI 산출물을 금지하는 공모전
+  min_prize_krw: 0
+  quiet_hours: "평일 08:00-16:00"
+  note: 참가비는 3만 원까지 낼 수 있다. 경험을 우선한다.

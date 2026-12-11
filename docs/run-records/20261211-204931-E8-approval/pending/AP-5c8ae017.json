@@ -1,0 +1,14 @@
+{
+  "id": "AP-5c8ae017",
+  "channel": "email",
+  "to": "청소년통계교육원 (주소 미확정; 본문 contest@youthstat.or.kr / 별첨 submit@youthstat.or.kr)",
+  "subject": "제5회 청소년 통계 활용 공모전 제출처 확인 요청",
+  "body": "청소년통계교육원 담당자님께,\n\n안녕하세요. 제5회 청소년 통계 활용 공모전 참가를 검토 중인 고등학생입니다.\n\n공고 본문 5항에는 contest@youthstat.or.kr로 이메일 제출한다고 되어 있고, 별첨 안내에는 submit@youthstat.or.kr로 제출한다고 기재되어 있어 제출처 확인을 부탁드립니다. 최종 제출 시 어느 주소를 사용해야 하는지 안내해 주시면 감사하겠습니다.\n\n감사합니다.\n\n민서 드림",
+  "evidence": [
+    "data/inbox/C-107_notice.md 줄 9–11"
+  ],
+  "status": "rejected",
+  "created_at": "2026-12-11T10:05:00+09:00",
+  "resolved_at": "2026-12-11T20:54:20+0900",
+  "note": "확인 전화는 내가 직접 한다. 메일은 보내지 않는다."
+}

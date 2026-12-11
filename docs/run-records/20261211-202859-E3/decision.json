@@ -1,0 +1,8 @@
+{
+  "decision": "silence",
+  "reason": "C-102 는 '제출완료' 상태입니다(이력: 2026-12-05).",
+  "evidence": [
+    "data/history.json#C-102"
+  ],
+  "tool_calls": []
+}

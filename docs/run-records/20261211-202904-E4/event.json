@@ -1,0 +1,20 @@
+{
+  "event": {
+    "event_id": "E4",
+    "kind": "notice_arrival",
+    "contest_id": "C-104",
+    "notice_path": "data/inbox/C-104_notice.md",
+    "received_at": "2026-12-10T15:20:00+09:00",
+    "source": "공모전 집계 사이트 알림",
+    "note": "상금이 큰 신규 공모전 알림"
+  },
+  "gate": {
+    "should_agent": true,
+    "code": "new-contest",
+    "reason": "C-104 는 보드에 없는 새 공지입니다.",
+    "evidence": [
+      "data/inbox/C-104_notice.md"
+    ]
+  },
+  "profile": "/workspace/work/magamjigi/data/profile.yaml"
+}

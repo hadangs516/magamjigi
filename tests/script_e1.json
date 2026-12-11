@@ -1,0 +1,6 @@
+[
+  {"content": "", "tool_calls": [{"name": "read_notice", "args": {}, "id": "c1", "type": "tool_call"}]},
+  {"content": "", "tool_calls": [{"name": "write_artifact", "args": {"name": "요약.md", "content": "테스트 요약"}, "id": "c2", "type": "tool_call"}]},
+  {"content": "", "tool_calls": [{"name": "record_decision", "args": {"decision": "action", "reason": "마감이 12-14에서 12-18로 연기되고 포스터가 추가되었습니다.", "evidence": ["data/inbox/C-101_notice_v2.md 줄 4"]}, "id": "c3", "type": "tool_call"}]},
+  {"content": "완료했습니다."}
+]

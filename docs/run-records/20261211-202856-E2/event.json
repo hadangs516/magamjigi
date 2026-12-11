@@ -1,0 +1,20 @@
+{
+  "event": {
+    "event_id": "E2",
+    "kind": "notice_update",
+    "contest_id": "C-101",
+    "notice_path": "data/inbox/C-101_notice_v2.md",
+    "received_at": "2026-12-10T08:15:00+09:00",
+    "source": "학급 단체방에 같은 공지가 다시 올라옴",
+    "note": "같은 정정 공지가 다른 경로로 한 번 더 도착했다"
+  },
+  "gate": {
+    "should_agent": false,
+    "code": "duplicate-content",
+    "reason": "같은 내용의 공지가 이미 처리되었습니다(해시 bc229ee4).",
+    "evidence": [
+      "data/inbox/C-101_notice_v2.md"
+    ]
+  },
+  "profile": "/workspace/work/magamjigi/data/profile.yaml"
+}

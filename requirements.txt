@@ -1,0 +1,4 @@
+deepagents>=0.7.0
+langchain>=1.0.0
+langchain-openai>=1.0.0
+pyyaml>=6.0

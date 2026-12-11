@@ -1,0 +1,9 @@
+{
+  "event_id": "E5",
+  "kind": "notice_update",
+  "contest_id": "C-106",
+  "notice_path": "data/inbox/C-106_notice_v2.md",
+  "received_at": "2026-12-10T18:30:00+09:00",
+  "source": "주최 공지 메일(한빛교육재단)",
+  "note": "마감·분량·제출처가 바뀐 정정 공고"
+}

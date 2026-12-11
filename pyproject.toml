@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "magamjigi"
+version = "0.1.0"
+description = "마감지기 — 마감과 제출을 지키는 Deep Agents 퍼스널 에이전트"
+requires-python = ">=3.10"
+dependencies = ["deepagents>=0.7.0", "langchain>=1.0.0", "langchain-openai>=1.0.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+magamjigi = "magamjigi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

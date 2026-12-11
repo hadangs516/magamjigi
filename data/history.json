@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-12-09T21:00:00+09:00",
+  "items": [
+    {
+      "contest_id": "C-102",
+      "title": "제7회 청소년 환경영상 공모전",
+      "status": "제출완료",
+      "submitted_at": "2026-12-05",
+      "channel": "이메일",
+      "evidence": "runs/20261205-1830-E0/record.json"
+    },
+    {
+      "contest_id": "C-103",
+      "title": "제12회 청소년 과학글쓰기 공모전",
+      "status": "수상",
+      "submitted_at": "2026-11-20",
+      "award": "우수상",
+      "evidence": "runs/20261120-1010-E0/record.json"
+    }
+  ]
+}

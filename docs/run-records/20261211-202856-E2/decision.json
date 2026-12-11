@@ -1,0 +1,8 @@
+{
+  "decision": "silence",
+  "reason": "같은 내용의 공지가 이미 처리되었습니다(해시 bc229ee4).",
+  "evidence": [
+    "data/inbox/C-101_notice_v2.md"
+  ],
+  "tool_calls": []
+}

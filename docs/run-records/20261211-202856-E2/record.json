@@ -1,0 +1,12 @@
+{
+  "run_id": "20261211-202856-E2",
+  "event_id": "E2",
+  "contest_id": "C-101",
+  "gate_code": "duplicate-content",
+  "gate_reason": "같은 내용의 공지가 이미 처리되었습니다(해시 bc229ee4).",
+  "decision": "silence",
+  "reason": "같은 내용의 공지가 이미 처리되었습니다(해시 bc229ee4).",
+  "artifacts": [],
+  "pending": [],
+  "error": ""
+}

@@ -1,0 +1,9 @@
+{
+  "event_id": "E6",
+  "kind": "notice_arrival",
+  "contest_id": "C-105",
+  "notice_path": "data/inbox/C-105_notice.md",
+  "received_at": "2026-12-11T09:10:00+09:00",
+  "source": "공모전 집계 사이트 알림",
+  "note": "참가비가 있는 신규 공모전 (기본 선호로 판단)"
+}

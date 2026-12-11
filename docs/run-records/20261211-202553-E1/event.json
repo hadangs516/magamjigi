@@ -1,0 +1,21 @@
+{
+  "event": {
+    "event_id": "E1",
+    "kind": "notice_update",
+    "contest_id": "C-101",
+    "notice_path": "data/inbox/C-101_notice_v2.md",
+    "received_at": "2026-12-09T19:40:00+09:00",
+    "source": "주최 공지 메일(mdeaf.or.kr)",
+    "note": "공고 정정 안내가 도착했다"
+  },
+  "gate": {
+    "should_agent": true,
+    "code": "notice-changed",
+    "reason": "C-101 공지 원문이 보드 반영본과 다릅니다.",
+    "evidence": [
+      "data/inbox/C-101_notice_v2.md",
+      "data/board.json"
+    ]
+  },
+  "profile": "/workspace/work/magamjigi/data/profile.yaml"
+}

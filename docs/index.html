@@ -53,6 +53,7 @@
   <p class="tag">Magamjigi · 마감과 제출을 지키는 개인 에이전트</p>
   <p class="lead">공지와 일정이 바뀌었을 때, 묻지 않아도 알아차리고 <b>바로 쓸 수 있는 결과물</b>을 만들어 둡니다.
   바뀐 것이 없으면 아무 말도 하지 않고, 밖으로 나가는 행동은 승인 전에는 하지 않습니다.</p>
+  <p style="margin-top:18px"><a href="마감지기_시연영상.mp4" style="color:#8FD6FF">▶ 시연 영상 보기 (2분 56초)</a></p>
 </div></header>
 
 <section><div class="wrap">
@@ -75,7 +76,7 @@
       <p class="sub">마감 연기·서류 추가·제출처 변경을 대조표로 정리</p>
       <p class="reason">정정 공지로 마감일이 연기되고 제출물이 추가됐으며 이메일 주소가 변경되어 제출 준비에 실질적 영향이 있습니다. 업데이트된 마감표를 작성했습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-101_notice_v2.md 줄 7-9</code></li><li><code>data/inbox/C-101_notice_v2.md 줄 11</code></li></ul>
-      <p class="trace">호출: read_notice, get_board, get_history, get_profile, list_inbox → get_board → get_history → get_profile → list_inbox → read_notice write_artifact → write_artifact record_decision → record_decision</p>
+      <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → write_artifact → record_decision</p>
       
       <details><summary>결과물 · C-101_공지변경_마감표.md</summary><pre># C-101 공지 변경사항
 
@@ -126,7 +127,7 @@
       <p class="sub">마감이 임박해도 자격이 안 되면 권하지 않음</p>
       <p class="reason">민서는 고등학생이며, 공고는 만 18세 이상 대학생만 참가 가능하고 고등학생 참가 불가라고 명시합니다. 선호 제외 조건과 자격 요건에 해당하므로 응모할 수 없습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-104_notice.md 줄 5</code></li><li><code>data/inbox/C-104_notice.md 줄 10</code></li></ul>
-      <p class="trace">호출: read_notice, get_board, get_history, get_profile, list_inbox → get_board → get_history → get_profile → list_inbox → read_notice record_decision → record_decision</p>
+      <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → record_decision</p>
       
       
     </article>
@@ -137,7 +138,7 @@
       <p class="sub">분량·마감·제출 방식 변경을 표로 정리</p>
       <p class="reason">정정 공지로 마감이 12월 19일에서 22일로 연기되고, 분량이 15매에서 20매로 늘었으며 제출 방식과 이메일 주소가 바뀌었습니다. 고등학생 참가 가능하며 공지상 시상금은 선호 기준 이상입니다. 변경표를 저장했습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-106_notice_v2.md 줄 5-11</code></li></ul>
-      <p class="trace">호출: read_notice, get_board, get_history, get_profile, list_inbox → get_board → get_history → get_profile → list_inbox → read_notice write_artifact → write_artifact record_decision → record_decision</p>
+      <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → write_artifact → record_decision</p>
       
       <details><summary>결과물 · C-106_갱신_마감표.md</summary><pre># C-106 전국 고교 논술 공모전 — 변경 사항
 
@@ -159,7 +160,7 @@
       <p class="sub">참가비 있는 공모전 제외 → 보류</p>
       <p class="reason">신규 공모전이지만 참가비 30,000원이 있어 사용자의 제외 조건에 해당합니다. 참가 자격은 만 14세 이상이고, 상금은 기준 이상이며 생성형 AI 사용도 허용하지만 참가비 조건 때문에 응모를 권하지 않습니다. 공고에 포트폴리오 가치에 관한 정보는 없습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-105_notice.md 줄 5</code></li><li><code>data/inbox/C-105_notice.md 줄 9</code></li><li><code>data/inbox/C-105_notice.md 줄 10</code></li><li><code>data/inbox/C-105_notice.md 줄 11</code></li></ul>
-      <p class="trace">호출: read_notice → read_notice get_board, get_history, get_profile → get_board → get_history → get_profile record_decision → record_decision</p>
+      <p class="trace">도구 호출: read_notice → get_board → get_history → get_profile → record_decision</p>
       
       
     </article>
@@ -170,7 +171,7 @@
       <p class="sub">참가비 3만 원까지 허용 → 행동</p>
       <p class="reason">신규 공모전이며 현재 선호에 따른 제외 조건이 없습니다. 참가비 3만 원은 허용 한도이고 생성형 AI 사용도 가능하지만 도구 기재가 필요합니다. 공지 요건과 판단을 파일로 정리했습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-105_notice.md 줄 5-11</code></li></ul>
-      <p class="trace">호출: read_notice → read_notice get_board, get_history, get_profile → get_board → get_history → get_profile write_artifact → write_artifact record_decision → record_decision</p>
+      <p class="trace">도구 호출: read_notice → get_board → get_history → get_profile → write_artifact → record_decision</p>
       
       <details><summary>결과물 · C-105_공모전_확인.md</summary><pre># C-105 제1회 AI 숏폼 영상 공모전 확인
 
@@ -193,7 +194,7 @@
       <p class="sub">확인 메일 초안 → 승인 대기 → 사용자 거절</p>
       <p class="reason">신규 공지이며 제출처가 본문과 별첨에서 다르게 적혀 있어 확인이 필요합니다. 초안을 파일로 저장하고, 사용자의 요청대로 발송 전 승인 대기 상태로 올렸습니다. 참가 자격은 전국 고등학생이며 시상금은 사용자 기준 이상입니다. 참가비·연령 제한·생성형 AI 금지 여부는 공지 원문에 기재되지 않아 추정하지 않았습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-107_notice.md 줄 5</code></li><li><code>data/inbox/C-107_notice.md 줄 9–12</code></li></ul>
-      <p class="trace">호출: read_notice, get_board, get_history, get_profile, list_inbox → get_board → get_history → get_profile → list_inbox → read_notice write_artifact → write_artifact queue_outbound → queue_outbound record_decision → record_decision</p>
+      <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → write_artifact → queue_outbound → record_decision</p>
       <div class='approval'><b>승인 대기 AP-5c8ae017</b><span>결과: rejected</span><span>사용자 메모: 확인 전화는 내가 직접 한다. 메일은 보내지 않는다.</span></div>
       <details><summary>결과물 · C-107_주최처_확인메일_초안.md</summary><pre>제목: 제5회 청소년 통계 활용 공모전 제출처 확인 요청
 

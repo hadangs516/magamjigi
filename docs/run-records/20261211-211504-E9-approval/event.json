@@ -1,0 +1,20 @@
+{
+  "event": {
+    "event_id": "E9",
+    "kind": "notice_arrival",
+    "contest_id": "C-108",
+    "notice_path": "data/inbox/C-108_notice.md",
+    "received_at": "2026-12-11T21:30:00+09:00",
+    "source": "공모전 집계 사이트 알림",
+    "note": "제출처가 이메일 하나뿐이라 접수 확인을 주최에 물어보고 싶다. 확인 메일 초안을 승인 대기에 올리고, 내가 승인하면 보내라."
+  },
+  "gate": {
+    "should_agent": true,
+    "code": "new-contest",
+    "reason": "C-108 는 보드에 없는 새 공지입니다.",
+    "evidence": [
+      "data/inbox/C-108_notice.md"
+    ]
+  },
+  "profile": "/workspace/work/magamjigi/data/profile.yaml"
+}

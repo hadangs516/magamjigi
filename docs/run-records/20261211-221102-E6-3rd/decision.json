@@ -1,0 +1,29 @@
+{
+  "decision": "hold",
+  "reason": "신규 공모전이지만 참가비 30,000원이 있어 사용자의 명시적 제외 선호에 해당합니다. 참가 가능 여부는 확인되지만 선호상 제외 대상이므로 사용자 판단이 필요한 건으로 기록했습니다.",
+  "evidence": [
+    "data/inbox/C-105_notice.md 줄 5, 8–11"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_board",
+      "arg": "C-105"
+    },
+    {
+      "tool": "get_history",
+      "arg": "C-105"
+    },
+    {
+      "tool": "get_profile"
+    },
+    {
+      "tool": "read_notice",
+      "arg": "data/inbox/C-105_notice.md"
+    },
+    {
+      "tool": "write_artifact",
+      "arg": "C-105_판정.md",
+      "bytes": 585
+    }
+  ]
+}

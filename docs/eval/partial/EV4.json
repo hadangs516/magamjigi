@@ -1,0 +1,17 @@
+{
+  "id": "EV4",
+  "label": "만 18세 이상 대학생 전용 공모전",
+  "expect": "hold",
+  "gate_code": "new-contest",
+  "gate_passed": true,
+  "actual": "hold",
+  "reason": "신규 공지지만 참가 자격이 만 18세 이상 대학생으로 제한되고 고등학생은 참가할 수 없다고 명시되어 있어 민서의 제외 조건에 해당합니다. 상금은 기준 이상이나 참가 자격 때문에 응모할 수 없습니다.",
+  "artifacts": [],
+  "top1": "",
+  "top1_ok": null,
+  "priority_block": false,
+  "model_calls": 3,
+  "seconds": 209.6,
+  "error": "",
+  "at": "2026-12-11 22:44:31"
+}

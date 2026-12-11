@@ -1,0 +1,14 @@
+{
+  "run_id": "20261211-220133-E1-3rd",
+  "event_id": "E1",
+  "contest_id": "C-101",
+  "gate_code": "notice-changed",
+  "gate_reason": "C-101 공지 원문이 보드 반영본과 다릅니다.",
+  "decision": "action",
+  "reason": "정정 공지에서 마감 연기, A3 포스터 제출 추가, 제출 이메일 주소 명시, 생성형 AI 활용 내역 기재가 확인되어 제출 준비에 실질적 변경이 있습니다. 변경표를 저장했습니다.",
+  "artifacts": [
+    "C-101_공지변경.md"
+  ],
+  "pending": [],
+  "error": ""
+}

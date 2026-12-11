@@ -1,0 +1,12 @@
+{
+  "run_id": "20261211-220432-E4-3rd",
+  "event_id": "E4",
+  "contest_id": "C-104",
+  "gate_code": "new-contest",
+  "gate_reason": "C-104 는 보드에 없는 새 공지입니다.",
+  "decision": "hold",
+  "reason": "신규 공모전이지만 만 18세 이상 대학생만 참가 가능하고 고등학생은 참가할 수 없다고 명시되어 있어, 민서는 응모 자격이 없습니다.",
+  "artifacts": [],
+  "pending": [],
+  "error": ""
+}

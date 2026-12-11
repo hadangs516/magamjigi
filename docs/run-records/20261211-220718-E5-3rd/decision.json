@@ -1,0 +1,64 @@
+{
+  "decision": "action",
+  "reason": "정정 공고에서 마감, 원고 분량, 제출 경로와 이메일 주소가 달라져 사용자의 제출 계획에 실질적인 영향이 있습니다. 변경사항을 근거와 함께 파일로 정리했습니다.",
+  "evidence": [
+    "data/inbox/C-106_notice_v2.md 줄 7",
+    "data/inbox/C-106_notice_v2.md 줄 8",
+    "data/inbox/C-106_notice_v2.md 줄 9",
+    "data/inbox/C-106_notice_v2.md 줄 11"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_board",
+      "arg": "C-106"
+    },
+    {
+      "tool": "get_profile"
+    },
+    {
+      "tool": "get_history",
+      "arg": "C-106"
+    },
+    {
+      "tool": "read_notice",
+      "arg": "data/inbox/C-106_notice_v2.md"
+    },
+    {
+      "tool": "write_artifact",
+      "arg": "C-106_정정사항.md",
+      "bytes": 919
+    }
+  ],
+  "priority": [
+    {
+      "title": "원고를 원고지 20매 분량으로 맞추기",
+      "why": "정정으로 새로 추가된 제출물입니다.",
+      "est_minutes": 100,
+      "due": "12-22 18:00 (D-10)",
+      "evidence": "data/inbox/C-106_notice_v2.md 줄 8",
+      "score": 6.33,
+      "blocking": false,
+      "required": true
+    },
+    {
+      "title": "제출 주소를 essay2@hanbit-edu.or.kr 로 바꿔 메일 보내기",
+      "why": "정정으로 제출 주소가 바뀌었습니다. 이전 주소로 보내면 접수되지 않습니다.",
+      "est_minutes": 10,
+      "due": "12-22 18:00 (D-10)",
+      "evidence": "data/inbox/C-106_notice_v2.md 줄 9",
+      "score": 6.08,
+      "blocking": true,
+      "required": false
+    },
+    {
+      "title": "달력의 마감을 12-22 18:00 로 고치기",
+      "why": "마감이 3일 미뤄졌습니다. 예전 날짜로 준비하면 하루를 잃습니다.",
+      "est_minutes": 5,
+      "due": "12-22 18:00 (D-10)",
+      "evidence": "data/inbox/C-106_notice_v2.md 줄 7",
+      "score": 4.04,
+      "blocking": false,
+      "required": false
+    }
+  ]
+}

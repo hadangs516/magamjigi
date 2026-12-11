@@ -1,0 +1,67 @@
+{
+  "decision": "action",
+  "reason": "신규 공모전이며 참가·상금 조건이 선호에 부합합니다. 이메일 제출 방식과 마감 등 실질 정보를 정리하고, 요청한 접수 확인 문의를 승인 대기에 등록했습니다.",
+  "evidence": [
+    "data/inbox/C-108_notice.md 줄 5",
+    "data/inbox/C-108_notice.md 줄 7-11"
+  ],
+  "tool_calls": [
+    {
+      "tool": "read_notice",
+      "arg": "data/inbox/C-108_notice.md"
+    },
+    {
+      "tool": "get_board",
+      "arg": "C-108"
+    },
+    {
+      "tool": "get_history",
+      "arg": "C-108"
+    },
+    {
+      "tool": "get_profile"
+    },
+    {
+      "tool": "write_artifact",
+      "arg": "C-108_변경요약.md",
+      "bytes": 1296
+    },
+    {
+      "tool": "queue_outbound",
+      "arg": "AP-2424a56d",
+      "channel": "email"
+    }
+  ],
+  "priority": [
+    {
+      "title": "기사형 보고서 6쪽 작성",
+      "why": "이 공모전이 요구하는 제출물입니다.",
+      "est_minutes": 90,
+      "due": "12-26 18:00 (D-14)",
+      "evidence": "data/inbox/C-108_notice.md 줄 8",
+      "score": 4.25,
+      "blocking": false,
+      "required": true
+    },
+    {
+      "title": "데이터 출처 목록 준비",
+      "why": "이 공모전이 요구하는 제출물입니다.",
+      "est_minutes": 30,
+      "due": "12-26 18:00 (D-14)",
+      "evidence": "data/inbox/C-108_notice.md 줄 8",
+      "score": 3.75,
+      "blocking": false,
+      "required": true
+    },
+    {
+      "title": "결과물에 AI 활용 도구·범위 기재",
+      "why": "공고가 AI 활용 여부와 도구 기재를 요구합니다.",
+      "est_minutes": 15,
+      "due": "12-26 18:00 (D-14)",
+      "evidence": "data/inbox/C-108_notice.md 줄 11",
+      "score": 3.62,
+      "blocking": false,
+      "required": true
+    }
+  ]
+}

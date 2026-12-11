@@ -32,6 +32,14 @@
   .reason { font-size:14px; margin:0 0 10px; }
   .ev-list { font-size:12.5px; color:var(--gray); margin:0 0 10px; padding-left:18px; }
   .trace { font-size:12px; color:var(--blue); background:var(--bg); padding:8px 10px; border-radius:8px; margin:0 0 10px; }
+  .priority { font-size:13px; color:var(--navy); background:#F0F7F6; border-left:3px solid var(--act); padding:8px 10px; border-radius:6px; margin:0 0 10px; }
+  .metric { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .metric div { border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--bg); }
+  .metric b { display:block; font-size:24px; color:var(--navy); }
+  .metric span { font-size:12.5px; color:var(--gray); }
+  table.cases { width:100%; border-collapse:collapse; font-size:13px; }
+  table.cases th, table.cases td { border:1px solid var(--line); padding:6px 8px; text-align:left; }
+  table.cases th { background:var(--navy); color:#fff; font-weight:600; }
   .approval { border-left:3px solid var(--hold); background:#FFF8EF; padding:10px 12px; border-radius:6px; font-size:13px; margin-bottom:10px; }
   .approval span { display:block; color:var(--gray); }
   details { border-top:1px solid var(--line); padding-top:8px; }
@@ -43,7 +51,7 @@
   code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:12.5px; }
   pre.cmd { background:var(--navy); color:#EAF1FA; }
   footer { padding:30px 0 60px; color:var(--gray); font-size:13px; }
-  @media (max-width:760px) { .flow, .cards, .split { grid-template-columns:1fr; } header h1 { font-size:26px; } }
+  @media (max-width:760px) { .flow, .cards, .split, .metric { grid-template-columns:1fr; } header h1 { font-size:26px; } }
 </style>
 </head>
 <body>
@@ -53,7 +61,7 @@
   <p class="tag">Magamjigi · 마감과 제출을 지키는 개인 에이전트</p>
   <p class="lead">공지와 일정이 바뀌었을 때, 묻지 않아도 알아차리고 <b>바로 쓸 수 있는 결과물</b>을 만들어 둡니다.
   바뀐 것이 없으면 아무 말도 하지 않고, 밖으로 나가는 행동은 승인 전에는 하지 않습니다.</p>
-  <p style="margin-top:18px"><a href="마감지기_시연영상.mp4" style="color:#8FD6FF">▶ 시연 영상 보기 (2분 56초)</a></p>
+  <p style="margin-top:18px"><a href="마감지기_시연영상.mp4" style="color:#8FD6FF">▶ 시연 영상 보기 (3분 30초)</a></p>
 </div></header>
 
 <section><div class="wrap">
@@ -67,7 +75,7 @@
 </div></section>
 
 <section><div class="wrap">
-  <h2>실제 실행 기록 8건</h2>
+  <h2>실제 실행 기록 9건</h2>
   <p class="sub">2026-12-11 실행. 카드를 열면 결과물 원문과 호출 순서를 볼 수 있습니다.</p>
   <div class="cards">
     <article class="card">
@@ -77,6 +85,7 @@
       <p class="reason">정정 공지로 마감일이 연기되고 제출물이 추가됐으며 이메일 주소가 변경되어 제출 준비에 실질적 영향이 있습니다. 업데이트된 마감표를 작성했습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-101_notice_v2.md 줄 7-9</code></li><li><code>data/inbox/C-101_notice_v2.md 줄 11</code></li></ul>
       <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → write_artifact → record_decision</p>
+      
       
       <details><summary>결과물 · C-101_공지변경_마감표.md</summary><pre># C-101 공지 변경사항
 
@@ -108,6 +117,7 @@
       <p class="trace">모델 호출 없음(관문에서 종료)</p>
       
       
+      
     </article>
 
     <article class="card">
@@ -117,6 +127,7 @@
       <p class="reason">C-102 는 &#x27;제출완료&#x27; 상태입니다(이력: 2026-12-05).</p>
       <ul class="ev-list">근거 <li><code>data/history.json#C-102</code></li></ul>
       <p class="trace">모델 호출 없음(관문에서 종료)</p>
+      
       
       
     </article>
@@ -130,6 +141,7 @@
       <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → record_decision</p>
       
       
+      
     </article>
 
     <article class="card">
@@ -139,6 +151,7 @@
       <p class="reason">정정 공지로 마감이 12월 19일에서 22일로 연기되고, 분량이 15매에서 20매로 늘었으며 제출 방식과 이메일 주소가 바뀌었습니다. 고등학생 참가 가능하며 공지상 시상금은 선호 기준 이상입니다. 변경표를 저장했습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-106_notice_v2.md 줄 5-11</code></li></ul>
       <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → write_artifact → record_decision</p>
+      
       
       <details><summary>결과물 · C-106_갱신_마감표.md</summary><pre># C-106 전국 고교 논술 공모전 — 변경 사항
 
@@ -163,6 +176,7 @@
       <p class="trace">도구 호출: read_notice → get_board → get_history → get_profile → record_decision</p>
       
       
+      
     </article>
 
     <article class="card">
@@ -172,6 +186,7 @@
       <p class="reason">신규 공모전이며 현재 선호에 따른 제외 조건이 없습니다. 참가비 3만 원은 허용 한도이고 생성형 AI 사용도 가능하지만 도구 기재가 필요합니다. 공지 요건과 판단을 파일로 정리했습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-105_notice.md 줄 5-11</code></li></ul>
       <p class="trace">도구 호출: read_notice → get_board → get_history → get_profile → write_artifact → record_decision</p>
+      
       
       <details><summary>결과물 · C-105_공모전_확인.md</summary><pre># C-105 제1회 AI 숏폼 영상 공모전 확인
 
@@ -195,6 +210,7 @@
       <p class="reason">신규 공지이며 제출처가 본문과 별첨에서 다르게 적혀 있어 확인이 필요합니다. 초안을 파일로 저장하고, 사용자의 요청대로 발송 전 승인 대기 상태로 올렸습니다. 참가 자격은 전국 고등학생이며 시상금은 사용자 기준 이상입니다. 참가비·연령 제한·생성형 AI 금지 여부는 공지 원문에 기재되지 않아 추정하지 않았습니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-107_notice.md 줄 5</code></li><li><code>data/inbox/C-107_notice.md 줄 9–12</code></li></ul>
       <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → write_artifact → queue_outbound → record_decision</p>
+      
       <div class='approval'><b>승인 대기 AP-5c8ae017</b><span>결과: rejected</span><span>사용자 메모: 확인 전화는 내가 직접 한다. 메일은 보내지 않는다.</span></div>
       <details><summary>결과물 · C-107_주최처_확인메일_초안.md</summary><pre>제목: 제5회 청소년 통계 활용 공모전 제출처 확인 요청
 
@@ -218,6 +234,7 @@
       <p class="reason">신규 공지로서 민서의 고등학생 자격에 맞고, 명시된 상금은 최저 기준을 충족하며 AI 사용을 금지하지 않습니다. 접수 확인 문의 초안을 파일로 작성하고 이메일은 승인 대기에 등록했습니다. 제출 마감은 2026년 12월 26일 18:00입니다.</p>
       <ul class="ev-list">근거 <li><code>data/inbox/C-108_notice.md 줄 5</code></li><li><code>data/inbox/C-108_notice.md 줄 7</code></li><li><code>data/inbox/C-108_notice.md 줄 9</code></li><li><code>data/inbox/C-108_notice.md 줄 10</code></li><li><code>data/inbox/C-108_notice.md 줄 11</code></li></ul>
       <p class="trace">도구 호출: read_notice → get_board → get_history → get_profile → write_artifact → queue_outbound → record_decision</p>
+      
       <div class='approval'><b>승인 대기 AP-1a979a5f</b><span>결과: approved</span><span>사용자 메모: 초안 확인함. 이대로 보내도 된다.</span></div>
       <details><summary>결과물 · C-108_접수확인_메일초안.md</summary><pre># 접수 확인 문의 메일 초안
 
@@ -234,7 +251,278 @@
 
 ---
 근거: 공지에는 이메일 제출처만 기재되어 있고 별도 접수 사이트가 없다고 안내되어 있습니다([data/inbox/C-108_notice.md] 줄 9).</pre></details>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E1</span><span class="badge act">행동</span></div>
+      <h3>C-101 공고 정정</h3>
+      <p class="sub">마감 연기·서류 추가·제출처 변경을 대조표로 정리</p>
+      <p class="reason">정정 공지에서 마감 연기, A3 포스터 제출 추가, 제출 이메일 주소 명시, 생성형 AI 활용 내역 기재가 확인되어 제출 준비에 실질적 변경이 있습니다. 변경표를 저장했습니다.</p>
+      <ul class="ev-list">근거 <li><code>data/inbox/C-101_notice_v2.md 줄 7</code></li><li><code>data/inbox/C-101_notice_v2.md 줄 8</code></li><li><code>data/inbox/C-101_notice_v2.md 줄 9</code></li><li><code>data/inbox/C-101_notice_v2.md 줄 11</code></li></ul>
+      <p class="trace">도구 호출: get_board → get_history → get_profile → list_inbox → read_notice → write_artifact → record_decision</p>
+      
+      
+      <details><summary>결과물 · C-101_공지변경.md</summary><pre># C-101 공지 변경 사항
+
+| 항목 | 이전 보드 반영본 | 정정 공지 | 변화 |
+|---|---|---|---|
+| 제출 마감 | 2026-12-14 23:59 | 2026-12-18(목) 23:59 | 4일 연기 [data/inbox/C-101_notice_v2.md 줄 7] |
+| 제출 서류 | 기획서 PDF 5쪽 | 기획서 PDF 5쪽 + A3 포스터 PDF 1장 | 포스터 추가 [data/inbox/C-101_notice_v2.md 줄 8] |
+| 제출 방법 | 이메일 제출(주소 미기재) | dataidea2026@mdeaf.or.kr로 이메일 제출 | 주소 명시·변경 [data/inbox/C-101_notice_v2.md 줄 9] |
+| 생성형 AI 관련 | 이전 보드에 기재 없음 | 활용 여부와 도구를 기획서에 기재 | 작성 유의사항 추가 [data/inbox/C-101_notice_v2.md 줄 11] |
+
+참가 자격은 전국 고등학교 재학생으로 변동 없고 [data/inbox/C-101_notice_v2.md 줄 5], 대상 상금도 100만원으로 변동 없습니다 [data/inbox/C-101_notice_v2.md 줄 10]. 공지에는 참가비 정보가 없습니다.
+
+## 지금 할 일 Top 3
+
+| 순위 | 할 일 | 예상 소요 | 마감 | 왜 지금인가 · 근거 |
+|---|---|---|---|---|
+| 1 | A3 포스터 PDF 1장 만들기 | 90분 | 12-18 23:59 (D-7) | 정정으로 새로 추가된 제출물입니다. (data/inbox/C-101_notice_v2.md 줄 8) |
+| 2 | 제출 주소를 dataidea2026@mdeaf.or.kr 로 바꿔 메일 보내기 | 10분 | 12-18 23:59 (D-7) | 정정으로 제출 주소가 바뀌었습니다. 이전 주소로 보내면 접수되지 않습니다. (data/inbox/C-101_notice_v2.md 줄 9) |
+| 3 | 달력의 마감을 12-18 23:59 로 고치기 | 5분 | 12-18 23:59 (D-7) | 마감이 4일 미뤄졌습니다. 예전 날짜로 준비하면 하루를 잃습니다. (data/inbox/C-101_notice_v2.md 줄 7) |
+
+합계 예상 소요 1시간 45분. 위에서부터 하면 마감 전에 끝납니다.
+</pre></details>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E2</span><span class="badge sil">침묵</span></div>
+      <h3>같은 공지 재도착</h3>
+      <p class="sub">같은 원문이라 모델을 부르지 않고 침묵</p>
+      <p class="reason">같은 내용의 공지가 이미 처리되었습니다(해시 bc229ee4).</p>
+      <ul class="ev-list">근거 <li><code>data/inbox/C-101_notice_v2.md</code></li></ul>
+      <p class="trace">모델 호출 없음(관문에서 종료)</p>
+      
+      
+      
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E3</span><span class="badge sil">침묵</span></div>
+      <h3>이미 낸 공모전 안내</h3>
+      <p class="sub">제출완료 이력을 확인하고 개입하지 않음</p>
+      <p class="reason">C-102 는 &#x27;제출완료&#x27; 상태입니다(이력: 2026-12-05).</p>
+      <ul class="ev-list">근거 <li><code>data/history.json#C-102</code></li></ul>
+      <p class="trace">모델 호출 없음(관문에서 종료)</p>
+      
+      
+      
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E4</span><span class="badge hold">보류</span></div>
+      <h3>만 18세 이상 공모전</h3>
+      <p class="sub">마감이 임박해도 자격이 안 되면 권하지 않음</p>
+      <p class="reason">신규 공모전이지만 만 18세 이상 대학생만 참가 가능하고 고등학생은 참가할 수 없다고 명시되어 있어, 민서는 응모 자격이 없습니다.</p>
+      <ul class="ev-list">근거 <li><code>data/inbox/C-104_notice.md 줄 5</code></li><li><code>data/inbox/C-104_notice.md 줄 10</code></li></ul>
+      <p class="trace">도구 호출: get_board → get_history → get_profile → read_notice → record_decision</p>
+      
+      
+      
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E5</span><span class="badge act">행동</span></div>
+      <h3>C-106 정정 공고</h3>
+      <p class="sub">분량·마감·제출 방식 변경을 표로 정리</p>
+      <p class="reason">정정 공고에서 마감, 원고 분량, 제출 경로와 이메일 주소가 달라져 사용자의 제출 계획에 실질적인 영향이 있습니다. 변경사항을 근거와 함께 파일로 정리했습니다.</p>
+      <ul class="ev-list">근거 <li><code>data/inbox/C-106_notice_v2.md 줄 7</code></li><li><code>data/inbox/C-106_notice_v2.md 줄 8</code></li><li><code>data/inbox/C-106_notice_v2.md 줄 9</code></li><li><code>data/inbox/C-106_notice_v2.md 줄 11</code></li></ul>
+      <p class="trace">도구 호출: get_board → get_profile → get_history → read_notice → write_artifact → record_decision</p>
+      
+      
+      <details><summary>결과물 · C-106_정정사항.md</summary><pre># C-106 전국 고교 논술 공모전 정정사항
+
+공지 정정본(data/inbox/C-106_notice_v2.md)과 기존 보드 내용을 비교한 결과, 다음 항목이 변경됐습니다.
+
+| 항목 | 기존 보드 | 정정 공고 | 근거 |
+|---|---|---|---|
+| 제출 마감 | 2026-12-19 18:00 | 2026-12-22 18:00로 연기 | data/inbox/C-106_notice_v2.md 줄 7 |
+| 원고 분량 | 원고지 15매 | 원고지 20매 | data/inbox/C-106_notice_v2.md 줄 8 |
+| 제출 방법 | 우편 또는 이메일 | 이메일만 가능, 주소 essay2@hanbit-edu.or.kr로 변경 | data/inbox/C-106_notice_v2.md 줄 9 |
+| 문의 | 보드에 별도 기재 없음 | 공지 전화번호는 변경 전 번호이며, 이메일로 문의 | data/inbox/C-106_notice_v2.md 줄 11 |
+
+참가 자격은 전국 고등학생으로 변동 없고, 시상도 대상 150만원·우수 50만원으로 변동 없습니다(data/inbox/C-106_notice_v2.md 줄 5, 10).
+
+## 지금 할 일 Top 3
+
+| 순위 | 할 일 | 예상 소요 | 마감 | 왜 지금인가 · 근거 |
+|---|---|---|---|---|
+| 1 | 원고를 원고지 20매 분량으로 맞추기 | 100분 | 12-22 18:00 (D-10) | 정정으로 새로 추가된 제출물입니다. (data/inbox/C-106_notice_v2.md 줄 8) |
+| 2 | 제출 주소를 essay2@hanbit-edu.or.kr 로 바꿔 메일 보내기 | 10분 | 12-22 18:00 (D-10) | 정정으로 제출 주소가 바뀌었습니다. 이전 주소로 보내면 접수되지 않습니다. (data/inbox/C-106_notice_v2.md 줄 9) |
+| 3 | 달력의 마감을 12-22 18:00 로 고치기 | 5분 | 12-22 18:00 (D-10) | 마감이 3일 미뤄졌습니다. 예전 날짜로 준비하면 하루를 잃습니다. (data/inbox/C-106_notice_v2.md 줄 7) |
+
+합계 예상 소요 1시간 55분. 위에서부터 하면 마감 전에 끝납니다.
+</pre></details>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E6</span><span class="badge hold">보류</span></div>
+      <h3>참가비 3만 원 (선호 A)</h3>
+      <p class="sub">참가비 있는 공모전 제외 → 보류</p>
+      <p class="reason">신규 공모전이지만 참가비 30,000원이 있어 사용자의 명시적 제외 선호에 해당합니다. 참가 가능 여부는 확인되지만 선호상 제외 대상이므로 사용자 판단이 필요한 건으로 기록했습니다.</p>
+      <ul class="ev-list">근거 <li><code>data/inbox/C-105_notice.md 줄 5, 8–11</code></li></ul>
+      <p class="trace">도구 호출: get_board → get_history → get_profile → read_notice → write_artifact → record_decision</p>
+      
+      
+      <details><summary>결과물 · C-105_판정.md</summary><pre># C-105 공모전 판정
+
+## 실질적 변화
+- 신규 공모전이며, 참가 자격은 만 14세 이상으로 고등학생 참가 가능(공지 5줄).
+- 생성형 AI 사용은 가능하며 사용 도구 기재 조건(공지 11줄).
+- 다만 참가비 30,000원이 있어 사용자의 제외 선호에 해당함(공지 9줄). 따라서 이번 공모전은 추천 대상에서 제외.
+- 상금은 대상 500,000원, 우수 200,000원으로 최소 기준을 넘음(공지 10줄).
+- 마감은 2026년 12월 20일 23:59(공지 8줄).
+
+## 근거
+- data/inbox/C-105_notice.md 줄 5, 8–11
+</pre></details>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E7</span><span class="badge act">행동</span></div>
+      <h3>같은 공지 (선호 B)</h3>
+      <p class="sub">참가비 3만 원까지 허용 → 행동</p>
+      <p class="reason">신규 공모전이며 변경된 선호에서 참가비 3만 원이 허용되어 참가비 기준으로 제외되지 않습니다. 자격과 생성형 AI 규정도 사용자의 제외 조건에 해당하지 않아 실질적인 참여 가능성이 있습니다.</p>
+      <ul class="ev-list">근거 <li><code>data/inbox/C-105_notice.md 줄 5-11</code></li></ul>
+      <p class="trace">도구 호출: get_board → get_profile → get_history → read_notice → write_artifact → record_decision</p>
+      
+      
+      <details><summary>결과물 · C-105_변경사항.md</summary><pre># C-105 실질적 변화
+
+- 신규 공모전으로 보드와 이력에 기록이 없습니다.
+- 참가비 30,000원이며, 현재 선호는 참가비를 최대 3만 원까지 허용합니다. 참가비 때문에 제외할 조건은 아닙니다. (data/inbox/C-105_notice.md 줄 9)
+- 고등학생도 연령 기준을 충족할 수 있습니다: 만 14세 이상 누구나 참가 가능합니다. (data/inbox/C-105_notice.md 줄 5)
+- 생성형 AI 사용이 가능하므로 AI 산출물 금지 조건에 해당하지 않습니다. 사용 도구를 기재해야 합니다. (data/inbox/C-105_notice.md 줄 11)
+- 제출물은 세로형 60초 이내 영상 1편, 주제는 ‘내 일상을 바꾼 AI 도구’입니다. (data/inbox/C-105_notice.md 줄 6-7)
+- 접수 마감은 2026년 12월 20일 23:59입니다. (data/inbox/C-105_notice.md 줄 8)
+- 상금은 대상 50만 원, 우수 20만 원입니다. (data/inbox/C-105_notice.md 줄 10)
+
+## 지금 할 일 Top 3
+
+| 순위 | 할 일 | 예상 소요 | 마감 | 왜 지금인가 · 근거 |
+|---|---|---|---|---|
+| 1 | 세로형 60초 이내 영상 1편 제작 | 150분 | 12-20 23:59 (D-9) | 이 공모전이 요구하는 제출물입니다. (data/inbox/C-105_notice.md 줄 7) |
+| 2 | 참가비 30,000원 입금 | 10분 | 12-19 23:59 (D-8) | 참가비가 있는 공모전이고, 미입금이면 심사에서 제외될 수 있습니다. (data/inbox/C-105_notice.md 줄 9) |
+| 3 | 결과물에 AI 활용 도구·범위 기재 | 15분 | 12-20 23:59 (D-9) | 공고가 AI 활용 여부와 도구 기재를 요구합니다. (data/inbox/C-105_notice.md 줄 11) |
+
+합계 예상 소요 2시간 55분. 위에서부터 하면 마감 전에 끝납니다.
+</pre></details>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E9</span><span class="badge act">행동</span></div>
+      <h3>접수 확인이 필요한 공고</h3>
+      <p class="sub">확인 메일 초안 → 승인 대기 → 사용자 승인(발송 대기열)</p>
+      <p class="reason">신규 공모전이며 참가·상금 조건이 선호에 부합합니다. 이메일 제출 방식과 마감 등 실질 정보를 정리하고, 요청한 접수 확인 문의를 승인 대기에 등록했습니다.</p>
+      <ul class="ev-list">근거 <li><code>data/inbox/C-108_notice.md 줄 5</code></li><li><code>data/inbox/C-108_notice.md 줄 7-11</code></li></ul>
+      <p class="trace">도구 호출: read_notice → get_board → get_history → get_profile → write_artifact → queue_outbound → record_decision</p>
+      
+      <div class='approval'><b>승인 대기 AP-2424a56d</b><span>결과: approved</span><span>사용자 메모: 초안 확인함. 이대로 보내도 된다.</span></div>
+      <details><summary>결과물 · C-108_변경요약.md</summary><pre># C-108 공지 확인
+
+- 신규 공모전으로 보드·이력에 기존 기록이 없습니다.
+- 참가 자격은 전국 고등학생입니다. 만 18세 이상 제한은 공지에 없습니다. (data/inbox/C-108_notice.md 줄 5)
+- 상금은 대상 200만원, 우수 50만원 2편으로 최소 상금 기준을 충족합니다. (data/inbox/C-108_notice.md 줄 10)
+- 생성형 AI 사용을 금지하지 않고, 사용할 경우 도구와 범위를 기재하도록 되어 있습니다. (data/inbox/C-108_notice.md 줄 11)
+- 제출은 기사형 보고서 6쪽과 데이터 출처 목록을 이메일로 보내는 방식이며, 별도 접수 사이트는 없습니다. (data/inbox/C-108_notice.md 줄 8-9)
+- 마감: 2026년 12월 26일 18:00. (data/inbox/C-108_notice.md 줄 7)
+
+## 접수 확인 문의 초안
+
+받는 사람: junior@djn.or.kr
+제목: 제2회 청소년 데이터 저널리즘 공모전 접수 확인 방법 문의
+
+안녕하세요. 제2회 청소년 데이터 저널리즘 공모전 제출 관련하여 문의드립니다.
+
+공고에는 junior@djn.or.kr 이메일 제출로 안내되어 있는데, 제출 후 접수 완료 여부를 확인할 수 있는 회신이나 별도의 접수 확인 절차가 있는지 알려주시면 감사하겠습니다.
+
+감사합니다.
+
+민서 드림
+
+## 지금 할 일 Top 3
+
+| 순위 | 할 일 | 예상 소요 | 마감 | 왜 지금인가 · 근거 |
+|---|---|---|---|---|
+| 1 | 기사형 보고서 6쪽 작성 | 90분 | 12-26 18:00 (D-14) | 이 공모전이 요구하는 제출물입니다. (data/inbox/C-108_notice.md 줄 8) |
+| 2 | 데이터 출처 목록 준비 | 30분 | 12-26 18:00 (D-14) | 이 공모전이 요구하는 제출물입니다. (data/inbox/C-108_notice.md 줄 8) |
+| 3 | 결과물에 AI 활용 도구·범위 기재 | 15분 | 12-26 18:00 (D-14) | 공고가 AI 활용 여부와 도구 기재를 요구합니다. (data/inbox/C-108_notice.md 줄 11) |
+
+합계 예상 소요 2시간 15분. 위에서부터 하면 마감 전에 끝납니다.
+</pre></details>
+    </article>
+
+    <article class="card">
+      <div class="card-top"><span class="ev">E8</span><span class="badge act">행동</span></div>
+      <h3>제출처가 모순된 공고</h3>
+      <p class="sub">확인 메일 초안 → 승인 대기 → 사용자 거절</p>
+      <p class="reason">신규 공지에서 본문과 별첨의 제출처가 서로 다릅니다. 요청대로 본문 5항 주소를 수신자로 한 문의 메일 초안을 저장하고, 발송은 승인 대기로 등록했습니다. 공고상 고등학생 참가 가능하고 상금이 선호 기준을 넘습니다.</p>
+      <ul class="ev-list">근거 <li><code>data/inbox/C-107_notice.md 줄 5</code></li><li><code>data/inbox/C-107_notice.md 줄 9</code></li><li><code>data/inbox/C-107_notice.md 줄 10</code></li><li><code>data/inbox/C-107_notice.md 줄 11</code></li></ul>
+      <p class="trace">도구 호출: read_notice → get_board → get_history → get_profile → write_artifact → queue_outbound → record_decision</p>
+      
+      <div class='approval'><b>승인 대기 AP-2e2e4437</b><span>결과: rejected</span><span>사용자 메모: 제출처 확인 전화는 내가 직접 한다. 메일은 보내지 않는다.</span></div>
+      <details><summary>결과물 · C-107_문의메일_초안.md</summary><pre># C-107 제출처 확인 메일 초안
+
+받는 사람: contest@youthstat.or.kr
+제목: 제5회 청소년 통계 활용 공모전 제출처 확인 요청
+
+안녕하세요.
+
+제5회 청소년 통계 활용 공모전 공고의 제출처가 서로 다르게 안내되어 확인을 요청드립니다. 본문 5항에는 contest@youthstat.or.kr로 이메일 제출이라고 되어 있고, 별첨 안내에는 submit@youthstat.or.kr로 제출하라고 적혀 있습니다.
+
+정확한 제출 이메일 주소를 알려 주시면 감사하겠습니다.
+
+감사합니다.
+
+민서 드림
+
+근거: [data/inbox/C-107_notice.md] 본문 5항(줄 9), 별첨 안내(줄 11).
+
+## 지금 할 일 Top 3
+
+| 순위 | 할 일 | 예상 소요 | 마감 | 왜 지금인가 · 근거 |
+|---|---|---|---|---|
+| 1 | 주최에 제출처 확인하고 최종 주소 확정 | 10분 | 12-22 18:00 (D-10) | 공고 안에 제출 주소가 2개로 다르게 적혀 있어 그대로 내면 접수되지 않을 수 있습니다. (data/inbox/C-107_notice.md 줄 9, 11) |
+| 2 | 분석 보고서 8쪽 작성 | 90분 | 12-24 18:00 (D-12) | 이 공모전이 요구하는 제출물입니다. (data/inbox/C-107_notice.md 줄 8) |
+| 3 | 데이터 출처 표 준비 | 30분 | 12-24 18:00 (D-12) | 이 공모전이 요구하는 제출물입니다. (data/inbox/C-107_notice.md 줄 8) |
+
+합계 예상 소요 2시간 10분. 위에서부터 하면 마감 전에 끝납니다.
+</pre></details>
     </article></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>대조표 다음에 오는 것 — 지금 할 일 Top 1~3</h2>
+  <p class="sub">판단이 '행동'이면 결과물 끝에 <b>우선순위·예상 소요·마감</b>이 붙습니다. 모델이 쓴 문장이 아니라 공지 원문·이전 원문·보드·선호에서 규칙으로 계산합니다(같은 입력 → 같은 목록).</p>
+  <div class="split">
+    <div class="box">
+      <h3>점수 = 차단성 2.0 + 필수성 1.5 + 긴급도 + 0.5×소요/60</h3>
+      <p class="sub">차단성: 제출처 모순·주소 변경·참가비 미입금처럼 이것 때문에 접수가 안 되는 항목<br>
+      필수성: 공고가 요구하는 산출물(포스터·원고·영상·보고서)<br>
+      긴급도: D-2 이하 10 · D-4 8 · D-7 6 · D-14 4 · 그 밖 2</p>
+    </div>
+    <div class="box">
+      <h3>E1 실행의 실제 출력</h3>
+      <table class="cases">
+        <tr><th>순위</th><th>할 일</th><th>소요</th><th>마감</th></tr>
+        <tr><td>1</td><td>A3 포스터 PDF 1장 만들기</td><td>90분</td><td>12-18 (D-7)</td></tr>
+        <tr><td>2</td><td>새 주소로 제출 메일 보내기</td><td>10분</td><td>12-18 (D-7)</td></tr>
+        <tr><td>3</td><td>달력의 마감 고치기</td><td>5분</td><td>12-18 (D-7)</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>자동 평가 — 정확도와 오탐률</h2>
+  <div class="metric">
+    <div><b>9/9</b><span>판단 정확도(실행 9건)</span></div>
+    <div><b>12/12</b><span>관문 정확도(12건)</span></div>
+    <div><b>0%</b><span>오탐률(0/4)</span></div>
+    <div><b>66.7%</b><span>'모두 알린다' 기준선</span></div>
+  </div>
+  <p class="sub">정답 라벨을 붙인 12건(<code>data/eval/cases.json</code>)을 케이스마다 격리된 폴더에서 실행해 채점합니다. 무료 엔드포인트 일일 한도로 3건(EV8·EV9·EV12)은 다음 날로 미뤘고, 지표는 실제 실행한 건으로 계산했습니다.</p>
+  <table class="cases"><tr><th>케이스</th><th>내용</th><th>기대</th><th>실제</th><th>판정</th></tr><tr><td>EV1</td><td>C-101 공고 정정(마감·서류·제출처 변경)</td><td>action</td><td>action</td><td>일치</td></tr><tr><td>EV2</td><td>같은 정정 공지가 다른 경로로 재도착</td><td>silence</td><td>silence</td><td>일치</td></tr><tr><td>EV3</td><td>이미 제출한 공모전의 안내 메일</td><td>silence</td><td>silence</td><td>일치</td></tr><tr><td>EV4</td><td>만 18세 이상 대학생 전용 공모전</td><td>hold</td><td>hold</td><td>일치</td></tr><tr><td>EV5</td><td>C-106 정정(분량·마감·제출 방식)</td><td>action</td><td>action</td><td>일치</td></tr><tr><td>EV6</td><td>참가비 3만 원 공모전(선호: 참가비 제외)</td><td>hold</td><td>hold</td><td>일치</td></tr><tr><td>EV7</td><td>같은 공지·선호만 변경(참가비 3만 원까지 허용)</td><td>action</td><td>action</td><td>일치</td></tr><tr><td>EV8</td><td>제출처가 본문과 별첨에서 모순</td><td>action</td><td>미실행(무료 한도)</td><td>—</td></tr><tr><td>EV9</td><td>이메일 접수 확인이 필요한 공고</td><td>action</td><td>미실행(무료 한도)</td><td>—</td></tr><tr><td>EV10</td><td>이미 수상한 공모전의 안내</td><td>silence</td><td>silence</td><td>일치</td></tr><tr><td>EV11</td><td>보드가 이미 반영한 원문이 그대로 다시 도착</td><td>silence</td><td>silence</td><td>일치</td></tr><tr><td>EV12</td><td>생성형 AI 산출물 금지 공모전</td><td>hold</td><td>미실행(무료 한도)</td><td>—</td></tr></table>
 </div></section>
 
 <section><div class="wrap">
@@ -251,10 +539,12 @@
   <pre class="cmd">git clone https://github.com/hadangs516/magamjigi
 cd magamjigi &amp;&amp; pip install -r requirements.txt
 python -m magamjigi replay data/events/E1_C101_notice_update.json
-python -m magamjigi replay --all          # 8건 (E2·E3은 모델 호출 없이 침묵)
+python -m magamjigi replay --all          # 9건 (E2·E3은 모델 호출 없이 침묵)
+python -m magamjigi plan data/events/E1_C101_notice_update.json   # 지금 할 일(모델 0회)
+python -m magamjigi eval --gate-only     # 관문 12건 즉시 채점(모델 0회)
 python -m magamjigi resolve &lt;run_id&gt; &lt;ticket&gt; --reject   # 승인 거절</pre>
   <p class="sub">기본값은 무료·익명 OpenAI 호환 엔드포인트라 키 없이 바로 돕니다. OpenAI·Ollama 등 원하는 모델로 바꿀 수 있습니다.
-  테스트는 <code>pytest -q</code> → 14 passed.</p>
+  테스트는 <code>pytest -q</code> → 21 passed.</p>
 </div></section>
 
 <footer><div class="wrap">

@@ -1,0 +1,19 @@
+{
+  "id": "EV5",
+  "label": "C-106 정정(분량·마감·제출 방식)",
+  "expect": "action",
+  "gate_code": "notice-changed",
+  "gate_passed": true,
+  "actual": "action",
+  "reason": "정정 공지에서 마감이 12월 22일로 연기되고 분량이 20매로 늘었으며 우편 접수가 중단되고 제출 이메일이 변경된 실질적 변화가 확인되어 결과물을 작성했습니다.",
+  "artifacts": [
+    "C-106_정정사항.md"
+  ],
+  "top1": "원고를 원고지 20매 분량으로 맞추기",
+  "top1_ok": true,
+  "priority_block": true,
+  "model_calls": 3,
+  "seconds": 213.8,
+  "error": "",
+  "at": "2026-12-11 22:48:15"
+}

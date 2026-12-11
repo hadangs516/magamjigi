@@ -1,0 +1,17 @@
+{
+  "id": "EV8",
+  "label": "제출처가 본문과 별첨에서 모순",
+  "expect": "action",
+  "gate_code": "new-contest",
+  "gate_passed": true,
+  "actual": "",
+  "reason": "무료 엔드포인트 일일 호출 한도로 실행하지 못했습니다.",
+  "artifacts": [],
+  "top1": "",
+  "top1_ok": false,
+  "priority_block": false,
+  "model_calls": 0,
+  "seconds": 288.6,
+  "error": "APIStatusError: Error code: 402 - Free limit reached: 100 replies a day per IP. It resets at 00:00 UTC, in 10 hours. Get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text",
+  "at": "2026-12-11 23:11:36"
+}

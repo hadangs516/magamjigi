@@ -1,0 +1,19 @@
+{
+  "id": "EV1",
+  "label": "C-101 공고 정정(마감·서류·제출처 변경)",
+  "expect": "action",
+  "gate_code": "notice-changed",
+  "gate_passed": true,
+  "actual": "action",
+  "reason": "정정 공지에서 마감 연기, A3 포스터 제출 추가, 제출 이메일 주소 지정, 생성형 AI 사용 여부·도구 기재 요구가 확인되어 기존 준비 항목이 달라집니다. 변경사항 파일을 작성했습니다.",
+  "artifacts": [
+    "C-101_공지정정_변경사항.md"
+  ],
+  "top1": "A3 포스터 PDF 1장 만들기",
+  "top1_ok": true,
+  "priority_block": true,
+  "model_calls": 3,
+  "seconds": 166.7,
+  "error": "",
+  "at": "2026-12-11 22:40:52"
+}

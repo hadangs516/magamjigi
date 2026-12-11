@@ -14,6 +14,7 @@ from .agent import build_agent, build_brief
 from .config import Workspace
 from .gate import Event, GateResult, decide, notice_hash
 from .model import build_model
+from .priority import insert_block, plan, previous_notice_text, render_markdown
 from .tools import RunContext
 
 
@@ -159,6 +160,7 @@ def run_event(
                 ),
                 encoding="utf-8",
             )
+        _attach_priority(ws, run_dir, event, board, profile, result)
         result.artifacts = sorted(p.name for p in (run_dir / "artifacts").glob("*")) if (run_dir / "artifacts").exists() else []
         result.pending = sorted(p.stem for p in (run_dir / "pending").glob("*.json")) if (run_dir / "pending").exists() else []
     else:
@@ -189,6 +191,96 @@ def run_event(
     with (ws.runs / "index.jsonl").open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
     return result
+
+
+def finish_run(ws: Workspace, run_id: str) -> RunResult:
+    """모델 실행은 끝났지만 기록 마무리가 끊긴 실행을 마무리한다.
+
+    실행 폴더에 `event.json`·`decision.json` 이 있으면 그 내용으로 우선순위 블록을 붙이고
+    `record.json`·`index.jsonl` 을 남긴다. 이미 마무리된 실행에는 아무것도 하지 않는다.
+    """
+    run_dir = ws.runs / run_id
+    event_data = json.loads((run_dir / "event.json").read_text(encoding="utf-8"))
+    event = Event(**event_data["event"])
+    gate = event_data.get("gate", {})
+    decision = json.loads((run_dir / "decision.json").read_text(encoding="utf-8"))
+    result = RunResult(
+        run_id=run_id,
+        event_id=event.event_id,
+        contest_id=event.contest_id,
+        gate_code=gate.get("code", ""),
+        gate_reason=gate.get("reason", ""),
+        decision=decision.get("decision", "hold"),
+        reason=decision.get("reason", ""),
+    )
+    if (run_dir / "record.json").exists():
+        data = json.loads((run_dir / "record.json").read_text(encoding="utf-8"))
+        result.artifacts = data.get("artifacts", [])
+        result.pending = data.get("pending", [])
+        return result
+
+    _attach_priority(ws, run_dir, event, ws.load_board(), ws.load_profile(), result)
+    result.artifacts = sorted(p.name for p in (run_dir / "artifacts").glob("*")) if (run_dir / "artifacts").exists() else []
+    result.pending = sorted(p.stem for p in (run_dir / "pending").glob("*.json")) if (run_dir / "pending").exists() else []
+    record = result.as_dict() | {"artifacts": result.artifacts, "pending": result.pending}
+    (run_dir / "record.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+    with (ws.runs / "index.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return result
+
+
+def _attach_priority(
+    ws: Workspace,
+    run_dir: Path,
+    event: Event,
+    board: dict[str, Any],
+    profile: dict[str, Any],
+    result: RunResult,
+) -> None:
+    """판단이 action 이면 '지금 할 일 Top 1~3' 블록을 결과물에 붙이고 기록한다.
+
+    대조표만으로는 '그래서 무엇부터'가 남지 않는다. 이 단계는 모델 호출 없이
+    원문·이전 공지·보드·선호에서 결정적으로 계산하므로, 같은 입력이면 같은 목록이 나온다.
+    """
+    if result.decision != "action" or not event.notice_path:
+        return
+    notice_file = ws.root / event.notice_path
+    if not notice_file.exists():
+        return
+    entry = next((c for c in board.get("contests", []) if c.get("contest_id") == event.contest_id), None)
+    actions = plan(
+        notice_file.read_text(encoding="utf-8"),
+        notice_path=event.notice_path,
+        board_entry=entry,
+        profile=profile,
+        prev_notice_text=previous_notice_text(entry, ws.root),
+    )
+    if not actions:
+        return
+    block = render_markdown(actions)
+    (run_dir / "priority.json").write_text(
+        json.dumps([a.as_dict() for a in actions], ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    artifacts_dir = run_dir / "artifacts"
+    artifacts_dir.mkdir(exist_ok=True)
+    artifacts = sorted(p for p in artifacts_dir.glob("*") if p.is_file())
+    if not artifacts:
+        (artifacts_dir / "지금_할_일_Top3.md").write_text(
+            f"# {event.contest_id} 지금 할 일\n\n" + block + "\n", encoding="utf-8"
+        )
+        artifacts = sorted(artifacts_dir.glob("*"))
+    for path in artifacts:
+        text = path.read_text(encoding="utf-8")
+        new = insert_block(text, block)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+
+    decision_file = run_dir / "decision.json"
+    if decision_file.exists():
+        data = json.loads(decision_file.read_text(encoding="utf-8"))
+        data["priority"] = [a.as_dict() for a in actions]
+        decision_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def resolve_pending(ws: Workspace, run_id: str, ticket: str, approve: bool, note: str = "") -> dict[str, Any]:

@@ -171,7 +171,7 @@ def s3(d, img, t, dur):
                 d.text((x + 285, yy + 120), "→", font=font(30), fill=(110, 130, 160))
         x += 295
     if t > 6.2:
-        d.text((80, 560), "관문이 비용과 정확성을 동시에 지킨다. 실행 8건 중 2건은 모델 호출 0회로 침묵했다.",
+        d.text((80, 560), "관문이 비용과 정확성을 동시에 지킨다. 실행 9건 중 2건은 모델 호출 0회로 침묵했다.",
                font=font(22), fill=MUTED)
 
 
@@ -225,6 +225,84 @@ def s4(d, img, t, dur):
                 x += widths[c]
     if t > 13:
         d.text((90, 620), "근거: data/inbox/C-101_notice_v2.md 줄 7–9, 11", font=font(19), fill=(150, 165, 185))
+
+
+@scene(20)
+def s4b(d, img, t, dur):
+    """대조표 다음에 오는 것 — 지금 할 일 Top 3."""
+    d.text((56, 44), "대조표 다음 — 지금 할 일 Top 3", font=font(34, "Bold"), fill=WHITE)
+    if t > 0.3:
+        para(d, (56, 104), "바뀐 항목만 알려주면 \"그래서 뭘 먼저?\"가 남는다. 판단이 '행동'이면 실행기가 우선순위·소요 시간·마감을 붙인다.",
+             font(20), MUTED, 1160, 30)
+    rows = [
+        ("1", "A3 포스터 PDF 1장 만들기", "90분", "12-18 23:59 (D-7)", "정정으로 새로 추가된 제출물 (줄 8)"),
+        ("2", "새 주소로 제출 메일 보내기", "10분", "12-18 23:59 (D-7)", "주소가 바뀌면 접수 자체가 안 됨 (줄 9)"),
+        ("3", "달력의 마감 고치기", "5분", "12-18 23:59 (D-7)", "마감이 4일 미뤄짐 (줄 7)"),
+    ]
+    x0, y0 = 56, 200
+    widths = [70, 420, 110, 250, 390]
+    head = ["순위", "할 일", "소요", "마감", "왜 지금"]
+    x = x0
+    for c, h in enumerate(head):
+        d.rectangle([x, y0, x + widths[c], y0 + 44], fill=(30, 52, 84))
+        d.text((x + 14, y0 + 12), h, font=font(18, "SemiBold"), fill=(190, 210, 235))
+        x += widths[c]
+    for r, row in enumerate(rows):
+        st = 1.4 + r * 1.15
+        if t < st:
+            continue
+        y = y0 + 44 + r * 62
+        x = x0
+        for c, cell in enumerate(row):
+            d.rectangle([x, y, x + widths[c], y + 62], fill=(22, 38, 62) if r % 2 == 0 else (19, 33, 55))
+            col = (235, 240, 248)
+            if c == 0:
+                col = TEAL
+            if c == 1:
+                col = WHITE
+            d.text((x + 14, y + 18), cell, font=font(18, "Bold" if c == 1 else "Regular"), fill=col)
+            x += widths[c]
+    if t > 6.0:
+        d.text((56, 440), "점수 = 차단성 2.0 + 필수성 1.5 + 긴급도 + 0.5×소요/60", font=font(21, "SemiBold"), fill=TEAL)
+        d.text((56, 476), "모델이 문장을 지어내는 것이 아니라 원문·이전 원문·보드·선호에서 계산한다. 같은 입력이면 같은 목록.", font=font(18), fill=MUTED)
+    if t > 8.0:
+        d.rounded_rectangle([56, 530, 1224, 620], radius=12, fill=(10, 20, 36))
+        lines = [
+            "## 지금 할 일 Top 3",
+            "| 1 | A3 포스터 PDF 1장 만들기 | 90분 | 12-18 23:59 (D-7) |",
+            "합계 예상 소요 1시간 45분. 위에서부터 하면 마감 전에 끝납니다.",
+        ]
+        y = 548
+        for line in lines:
+            d.text((76, y), line, font=mono(16), fill=(200, 215, 235))
+            y += 26
+
+
+@scene(14)
+def s4c(d, img, t, dur):
+    """자동 평가 — 정확도와 오탐률."""
+    d.text((56, 44), "자동 평가 — 정확도와 오탐률", font=font(34, "Bold"), fill=WHITE)
+    if t > 0.4:
+        para(d, (56, 104), "정답 라벨을 붙인 12건을 케이스마다 격리된 폴더에서 실행하고 채점한다. 케이스 목록도 저장소에 공개돼 있다.",
+             font(20), MUTED, 1160, 30)
+    cards = [
+        ("9/9", "판단 정확도", "판단까지 실행한 9건", 0.9),
+        ("12/12", "관문 정확도", "모델을 부를 건/말 건", 1.7),
+        ("0%", "오탐률", "알릴 필요 없는 4건에 알림 0", 2.5),
+        ("66.7%", "모든 알림 기준선", "비교 기준", 3.3),
+    ]
+    x = 56
+    for value, label, desc, st in cards:
+        if t > st:
+            d.rounded_rectangle([x, 190, x + 278, 420], radius=16, fill=(22, 38, 62))
+            d.text((x + 24, 214), label, font=font(19, "SemiBold"), fill=TEAL)
+            d.text((x + 24, 258), value, font=font(48, "Bold"), fill=WHITE)
+            para(d, (x + 24, 340), desc, font(17), MUTED, 230, 26)
+        x += 295
+    if t > 5.4:
+        d.text((56, 470), "무료 엔드포인트 일일 한도로 3건(EV8·EV9·EV12)은 다음 날로 미뤘다. 지표는 실제 실행한 건으로만 계산했다.", font=font(19), fill=MUTED)
+    if t > 7.0:
+        d.text((56, 520), "케이스·라벨·실행 스크립트가 모두 저장소에 있어 제3자가 같은 방식으로 다시 잴 수 있다.", font=font(19), fill=(150, 165, 185))
 
 
 @scene(24)
@@ -317,7 +395,7 @@ def s8(d, img, t, dur):
     rows = [
         ("데모", "hadangs516.github.io/magamjigi"),
         ("저장소", "github.com/hadangs516/magamjigi"),
-        ("설명서", "10쪽 · 실행 기록 8건 · 테스트 14 passed"),
+        ("설명서", "11쪽 · 실행 기록 9건 · 테스트 21 passed · 평가 12건"),
     ]
     y = 300
     for label, value in rows:

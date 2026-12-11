@@ -1,0 +1,61 @@
+{
+  "decision": "action",
+  "reason": "신규 공모전이며 변경된 선호에서 참가비 3만 원이 허용되어 참가비 기준으로 제외되지 않습니다. 자격과 생성형 AI 규정도 사용자의 제외 조건에 해당하지 않아 실질적인 참여 가능성이 있습니다.",
+  "evidence": [
+    "data/inbox/C-105_notice.md 줄 5-11"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_board",
+      "arg": "C-105"
+    },
+    {
+      "tool": "get_profile"
+    },
+    {
+      "tool": "get_history",
+      "arg": "C-105"
+    },
+    {
+      "tool": "read_notice",
+      "arg": "data/inbox/C-105_notice.md"
+    },
+    {
+      "tool": "write_artifact",
+      "arg": "C-105_변경사항.md",
+      "bytes": 934
+    }
+  ],
+  "priority": [
+    {
+      "title": "세로형 60초 이내 영상 1편 제작",
+      "why": "이 공모전이 요구하는 제출물입니다.",
+      "est_minutes": 150,
+      "due": "12-20 23:59 (D-9)",
+      "evidence": "data/inbox/C-105_notice.md 줄 7",
+      "score": 6.75,
+      "blocking": false,
+      "required": true
+    },
+    {
+      "title": "참가비 30,000원 입금",
+      "why": "참가비가 있는 공모전이고, 미입금이면 심사에서 제외될 수 있습니다.",
+      "est_minutes": 10,
+      "due": "12-19 23:59 (D-8)",
+      "evidence": "data/inbox/C-105_notice.md 줄 9",
+      "score": 6.08,
+      "blocking": true,
+      "required": false
+    },
+    {
+      "title": "결과물에 AI 활용 도구·범위 기재",
+      "why": "공고가 AI 활용 여부와 도구 기재를 요구합니다.",
+      "est_minutes": 15,
+      "due": "12-20 23:59 (D-9)",
+      "evidence": "data/inbox/C-105_notice.md 줄 11",
+      "score": 5.62,
+      "blocking": false,
+      "required": true
+    }
+  ]
+}

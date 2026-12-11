@@ -1,0 +1,19 @@
+{
+  "id": "EV7",
+  "label": "같은 공지·선호만 변경(참가비 3만 원까지 허용)",
+  "expect": "action",
+  "gate_code": "personalization-replay",
+  "gate_passed": true,
+  "actual": "action",
+  "reason": "신규 공모전으로 현재 선호의 제외 조건에 걸리지 않고 참가비도 허용 한도 안입니다. 비교할 이전 상태는 없지만, 참여 판단에 필요한 자격·비용·AI 규정·마감 정보를 기록했습니다.",
+  "artifacts": [
+    "C-105_변경사항.md"
+  ],
+  "top1": "세로형 60초 이내 영상 1편 제작",
+  "top1_ok": true,
+  "priority_block": true,
+  "model_calls": 3,
+  "seconds": 232.3,
+  "error": "",
+  "at": "2026-12-11 22:56:54"
+}

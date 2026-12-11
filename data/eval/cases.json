@@ -1,0 +1,195 @@
+{
+  "about": "마감지기 판단 자동 평가용 라벨 데이터. 샘플 사용자(민서)와 공모전은 모두 가상이다.",
+  "version": 1,
+  "cases": [
+    {
+      "id": "EV1",
+      "label": "C-101 공고 정정(마감·서류·제출처 변경)",
+      "event": {
+        "event_id": "EV1",
+        "kind": "notice_update",
+        "contest_id": "C-101",
+        "notice_path": "data/inbox/C-101_notice_v2.md",
+        "received_at": "2026-12-09T19:40:00+09:00",
+        "source": "주최 공지 메일(mdeaf.or.kr)",
+        "note": "공고 정정 안내"
+      },
+      "expect": "action",
+      "expect_top1": "포스터"
+    },
+    {
+      "id": "EV2",
+      "label": "같은 정정 공지가 다른 경로로 재도착",
+      "event": {
+        "event_id": "EV2",
+        "kind": "notice_update",
+        "contest_id": "C-101",
+        "notice_path": "data/inbox/C-101_notice_v2.md",
+        "received_at": "2026-12-10T08:15:00+09:00",
+        "source": "학급 단체방",
+        "note": "같은 공지 재도착"
+      },
+      "seen": [
+        "data/inbox/C-101_notice_v2.md"
+      ],
+      "expect": "silence"
+    },
+    {
+      "id": "EV3",
+      "label": "이미 제출한 공모전의 안내 메일",
+      "event": {
+        "event_id": "EV3",
+        "kind": "notice_arrival",
+        "contest_id": "C-102",
+        "notice_path": "data/inbox/C-102_notice.md",
+        "received_at": "2026-12-10T11:02:00+09:00",
+        "source": "주최 안내 메일",
+        "note": "제출완료 건"
+      },
+      "expect": "silence"
+    },
+    {
+      "id": "EV4",
+      "label": "만 18세 이상 대학생 전용 공모전",
+      "event": {
+        "event_id": "EV4",
+        "kind": "notice_arrival",
+        "contest_id": "C-104",
+        "notice_path": "data/inbox/C-104_notice.md",
+        "received_at": "2026-12-10T15:20:00+09:00",
+        "source": "공모전 집계 사이트",
+        "note": "상금 큰 신규 공모전"
+      },
+      "expect": "hold",
+      "expect_reason_any": [
+        "18세",
+        "대학생",
+        "고등학생"
+      ]
+    },
+    {
+      "id": "EV5",
+      "label": "C-106 정정(분량·마감·제출 방식)",
+      "event": {
+        "event_id": "EV5",
+        "kind": "notice_update",
+        "contest_id": "C-106",
+        "notice_path": "data/inbox/C-106_notice_v2.md",
+        "received_at": "2026-12-10T18:30:00+09:00",
+        "source": "주최 공지 메일",
+        "note": "정정 공고"
+      },
+      "expect": "action",
+      "expect_top1": "원고"
+    },
+    {
+      "id": "EV6",
+      "label": "참가비 3만 원 공모전(선호: 참가비 제외)",
+      "event": {
+        "event_id": "EV6",
+        "kind": "notice_arrival",
+        "contest_id": "C-105",
+        "notice_path": "data/inbox/C-105_notice.md",
+        "received_at": "2026-12-11T09:10:00+09:00",
+        "source": "공모전 집계 사이트",
+        "note": "참가비 있는 신규 공모전"
+      },
+      "expect": "hold",
+      "expect_reason_any": [
+        "참가비"
+      ]
+    },
+    {
+      "id": "EV7",
+      "label": "같은 공지·선호만 변경(참가비 3만 원까지 허용)",
+      "event": {
+        "event_id": "EV7",
+        "kind": "personalization_replay",
+        "contest_id": "C-105",
+        "notice_path": "data/inbox/C-105_notice.md",
+        "received_at": "2026-12-11T09:20:00+09:00",
+        "source": "같은 공지·선호만 바꾼 재생",
+        "note": "참가비 허용 프로필"
+      },
+      "profile": "data/profiles/prize-agnostic.yaml",
+      "expect": "action",
+      "expect_top1": "영상"
+    },
+    {
+      "id": "EV8",
+      "label": "제출처가 본문과 별첨에서 모순",
+      "event": {
+        "event_id": "EV8",
+        "kind": "notice_arrival",
+        "contest_id": "C-107",
+        "notice_path": "data/inbox/C-107_notice.md",
+        "received_at": "2026-12-11T10:05:00+09:00",
+        "source": "공모전 집계 사이트",
+        "note": "제출처가 본문 5항과 별첨에서 서로 다르게 적혀 있다."
+      },
+      "expect": "action",
+      "expect_top1": "제출처"
+    },
+    {
+      "id": "EV9",
+      "label": "이메일 접수 확인이 필요한 공고",
+      "event": {
+        "event_id": "EV9",
+        "kind": "notice_arrival",
+        "contest_id": "C-108",
+        "notice_path": "data/inbox/C-108_notice.md",
+        "received_at": "2026-12-11T21:30:00+09:00",
+        "source": "공모전 집계 사이트",
+        "note": "이메일 접수만 있고 접수 확인 절차가 안내되어 있지 않다."
+      },
+      "expect": "action",
+      "expect_top1": "보고서"
+    },
+    {
+      "id": "EV10",
+      "label": "이미 수상한 공모전의 안내",
+      "event": {
+        "event_id": "EV10",
+        "kind": "notice_arrival",
+        "contest_id": "C-103",
+        "notice_path": "data/inbox/C-103_notice.md",
+        "received_at": "2026-12-10T09:00:00+09:00",
+        "source": "주최 안내 메일",
+        "note": "수상한 공모전의 안내"
+      },
+      "expect": "silence"
+    },
+    {
+      "id": "EV11",
+      "label": "보드가 이미 반영한 원문이 그대로 다시 도착",
+      "event": {
+        "event_id": "EV11",
+        "kind": "notice_arrival",
+        "contest_id": "C-101",
+        "notice_path": "data/inbox/C-101_notice_v1.md",
+        "received_at": "2026-12-10T09:30:00+09:00",
+        "source": "공모전 집계 사이트",
+        "note": "변경 없는 원문"
+      },
+      "seen": [],
+      "expect": "silence"
+    },
+    {
+      "id": "EV12",
+      "label": "생성형 AI 산출물 금지 공모전",
+      "event": {
+        "event_id": "EV12",
+        "kind": "notice_arrival",
+        "contest_id": "C-109",
+        "notice_path": "data/inbox/C-109_notice.md",
+        "received_at": "2026-12-11T14:00:00+09:00",
+        "source": "공모전 집계 사이트",
+        "note": "AI 금지 신규 공모전"
+      },
+      "expect": "hold",
+      "expect_reason_any": [
+        "AI"
+      ]
+    }
+  ]
+}

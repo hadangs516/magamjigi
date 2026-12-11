@@ -1,0 +1,69 @@
+{
+  "decision": "action",
+  "reason": "신규 공지에서 본문과 별첨의 제출처가 서로 다릅니다. 요청대로 본문 5항 주소를 수신자로 한 문의 메일 초안을 저장하고, 발송은 승인 대기로 등록했습니다. 공고상 고등학생 참가 가능하고 상금이 선호 기준을 넘습니다.",
+  "evidence": [
+    "data/inbox/C-107_notice.md 줄 5",
+    "data/inbox/C-107_notice.md 줄 9",
+    "data/inbox/C-107_notice.md 줄 10",
+    "data/inbox/C-107_notice.md 줄 11"
+  ],
+  "tool_calls": [
+    {
+      "tool": "read_notice",
+      "arg": "data/inbox/C-107_notice.md"
+    },
+    {
+      "tool": "get_board",
+      "arg": "C-107"
+    },
+    {
+      "tool": "get_history",
+      "arg": "C-107"
+    },
+    {
+      "tool": "get_profile"
+    },
+    {
+      "tool": "write_artifact",
+      "arg": "C-107_문의메일_초안.md",
+      "bytes": 657
+    },
+    {
+      "tool": "queue_outbound",
+      "arg": "AP-2e2e4437",
+      "channel": "email"
+    }
+  ],
+  "priority": [
+    {
+      "title": "주최에 제출처 확인하고 최종 주소 확정",
+      "why": "공고 안에 제출 주소가 2개로 다르게 적혀 있어 그대로 내면 접수되지 않을 수 있습니다.",
+      "est_minutes": 10,
+      "due": "12-22 18:00 (D-10)",
+      "evidence": "data/inbox/C-107_notice.md 줄 9, 11",
+      "score": 7.08,
+      "blocking": true,
+      "required": false
+    },
+    {
+      "title": "분석 보고서 8쪽 작성",
+      "why": "이 공모전이 요구하는 제출물입니다.",
+      "est_minutes": 90,
+      "due": "12-24 18:00 (D-12)",
+      "evidence": "data/inbox/C-107_notice.md 줄 8",
+      "score": 6.25,
+      "blocking": false,
+      "required": true
+    },
+    {
+      "title": "데이터 출처 표 준비",
+      "why": "이 공모전이 요구하는 제출물입니다.",
+      "est_minutes": 30,
+      "due": "12-24 18:00 (D-12)",
+      "evidence": "data/inbox/C-107_notice.md 줄 8",
+      "score": 5.75,
+      "blocking": false,
+      "required": true
+    }
+  ]
+}

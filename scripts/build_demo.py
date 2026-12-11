@@ -44,11 +44,15 @@ def load_runs() -> list[dict]:
                     continue
                 elif row.get("type") == "ToolMessage":
                     trace.append(f"{row.get('tool')}")
+        pri = []
+        ppath = d / "priority.json"
+        if ppath.exists():
+            pri = json.loads(ppath.read_text(encoding="utf-8"))
         approvals = []
         apath = d / "approvals.jsonl"
         if apath.exists():
             approvals = [json.loads(l) for l in apath.read_text(encoding="utf-8").splitlines() if l.strip()]
-        runs.append({"record": rec, "decision": dec, "artifacts": arts, "trace": trace, "approvals": approvals})
+        runs.append({"record": rec, "decision": dec, "artifacts": arts, "trace": trace, "approvals": approvals, "priority": pri})
     return runs
 
 
@@ -80,13 +84,33 @@ def card(run: dict) -> str:
       <p class="reason">{esc(dec.get('reason',''))}</p>
       {f'<ul class="ev-list">근거 {evidence}</ul>' if evidence else ''}
       {f'<p class="trace">도구 호출: {" → ".join(esc(t) for t in run["trace"])}</p>' if run["trace"] else '<p class="trace">모델 호출 없음(관문에서 종료)</p>'}
+      {f'<p class="priority">지금 할 일 1순위: <b>{esc(run["priority"][0]["title"])}</b> · {run["priority"][0]["est_minutes"]}분 · {esc(run["priority"][0]["due"])}</p>' if run["priority"] else ''}
       {approval}
       {arts}
     </article>"""
 
 
+def eval_table() -> str:
+    path = ROOT / "docs" / "eval" / "latest.json"
+    if not path.exists():
+        return ""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = data["summary"]["rows"]
+    body = "".join(
+        f"<tr><td>{esc(r['id'])}</td><td>{esc(r['label'])}</td><td>{esc(r['expect'])}</td>"
+        f"<td>{esc(r['actual'] or '미실행(무료 한도)')}</td><td>{'일치' if r['actual'] == r['expect'] else ('—' if not r['actual'] else '불일치')}</td></tr>"
+        for r in rows
+    )
+    return (
+        "<table class=\"cases\"><tr><th>케이스</th><th>내용</th><th>기대</th><th>실제</th><th>판정</th></tr>"
+        + body
+        + "</table>"
+    )
+
+
 def build() -> None:
     runs = load_runs()
+    etable = eval_table()
     cards = "\n".join(card(r) for r in runs)
     page = f"""<!doctype html>
 <html lang="ko">
@@ -122,6 +146,14 @@ def build() -> None:
   .reason {{ font-size:14px; margin:0 0 10px; }}
   .ev-list {{ font-size:12.5px; color:var(--gray); margin:0 0 10px; padding-left:18px; }}
   .trace {{ font-size:12px; color:var(--blue); background:var(--bg); padding:8px 10px; border-radius:8px; margin:0 0 10px; }}
+  .priority {{ font-size:13px; color:var(--navy); background:#F0F7F6; border-left:3px solid var(--act); padding:8px 10px; border-radius:6px; margin:0 0 10px; }}
+  .metric {{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }}
+  .metric div {{ border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--bg); }}
+  .metric b {{ display:block; font-size:24px; color:var(--navy); }}
+  .metric span {{ font-size:12.5px; color:var(--gray); }}
+  table.cases {{ width:100%; border-collapse:collapse; font-size:13px; }}
+  table.cases th, table.cases td {{ border:1px solid var(--line); padding:6px 8px; text-align:left; }}
+  table.cases th {{ background:var(--navy); color:#fff; font-weight:600; }}
   .approval {{ border-left:3px solid var(--hold); background:#FFF8EF; padding:10px 12px; border-radius:6px; font-size:13px; margin-bottom:10px; }}
   .approval span {{ display:block; color:var(--gray); }}
   details {{ border-top:1px solid var(--line); padding-top:8px; }}
@@ -133,7 +165,7 @@ def build() -> None:
   code {{ background:var(--bg); padding:1px 5px; border-radius:4px; font-size:12.5px; }}
   pre.cmd {{ background:var(--navy); color:#EAF1FA; }}
   footer {{ padding:30px 0 60px; color:var(--gray); font-size:13px; }}
-  @media (max-width:760px) {{ .flow, .cards, .split {{ grid-template-columns:1fr; }} header h1 {{ font-size:26px; }} }}
+  @media (max-width:760px) {{ .flow, .cards, .split, .metric {{ grid-template-columns:1fr; }} header h1 {{ font-size:26px; }} }}
 </style>
 </head>
 <body>
@@ -143,7 +175,7 @@ def build() -> None:
   <p class="tag">Magamjigi · 마감과 제출을 지키는 개인 에이전트</p>
   <p class="lead">공지와 일정이 바뀌었을 때, 묻지 않아도 알아차리고 <b>바로 쓸 수 있는 결과물</b>을 만들어 둡니다.
   바뀐 것이 없으면 아무 말도 하지 않고, 밖으로 나가는 행동은 승인 전에는 하지 않습니다.</p>
-  <p style="margin-top:18px"><a href="마감지기_시연영상.mp4" style="color:#8FD6FF">▶ 시연 영상 보기 (2분 56초)</a></p>
+  <p style="margin-top:18px"><a href="마감지기_시연영상.mp4" style="color:#8FD6FF">▶ 시연 영상 보기 (3분 30초)</a></p>
 </div></header>
 
 <section><div class="wrap">
@@ -157,9 +189,43 @@ def build() -> None:
 </div></section>
 
 <section><div class="wrap">
-  <h2>실제 실행 기록 8건</h2>
+  <h2>실제 실행 기록 9건</h2>
   <p class="sub">2026-12-11 실행. 카드를 열면 결과물 원문과 호출 순서를 볼 수 있습니다.</p>
   <div class="cards">{cards}</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>대조표 다음에 오는 것 — 지금 할 일 Top 1~3</h2>
+  <p class="sub">판단이 '행동'이면 결과물 끝에 <b>우선순위·예상 소요·마감</b>이 붙습니다. 모델이 쓴 문장이 아니라 공지 원문·이전 원문·보드·선호에서 규칙으로 계산합니다(같은 입력 → 같은 목록).</p>
+  <div class="split">
+    <div class="box">
+      <h3>점수 = 차단성 2.0 + 필수성 1.5 + 긴급도 + 0.5×소요/60</h3>
+      <p class="sub">차단성: 제출처 모순·주소 변경·참가비 미입금처럼 이것 때문에 접수가 안 되는 항목<br>
+      필수성: 공고가 요구하는 산출물(포스터·원고·영상·보고서)<br>
+      긴급도: D-2 이하 10 · D-4 8 · D-7 6 · D-14 4 · 그 밖 2</p>
+    </div>
+    <div class="box">
+      <h3>E1 실행의 실제 출력</h3>
+      <table class="cases">
+        <tr><th>순위</th><th>할 일</th><th>소요</th><th>마감</th></tr>
+        <tr><td>1</td><td>A3 포스터 PDF 1장 만들기</td><td>90분</td><td>12-18 (D-7)</td></tr>
+        <tr><td>2</td><td>새 주소로 제출 메일 보내기</td><td>10분</td><td>12-18 (D-7)</td></tr>
+        <tr><td>3</td><td>달력의 마감 고치기</td><td>5분</td><td>12-18 (D-7)</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>자동 평가 — 정확도와 오탐률</h2>
+  <div class="metric">
+    <div><b>9/9</b><span>판단 정확도(실행 9건)</span></div>
+    <div><b>12/12</b><span>관문 정확도(12건)</span></div>
+    <div><b>0%</b><span>오탐률(0/4)</span></div>
+    <div><b>66.7%</b><span>'모두 알린다' 기준선</span></div>
+  </div>
+  <p class="sub">정답 라벨을 붙인 12건(<code>data/eval/cases.json</code>)을 케이스마다 격리된 폴더에서 실행해 채점합니다. 무료 엔드포인트 일일 한도로 3건(EV8·EV9·EV12)은 다음 날로 미뤘고, 지표는 실제 실행한 건으로 계산했습니다.</p>
+  {etable}
 </div></section>
 
 <section><div class="wrap">
@@ -176,10 +242,12 @@ def build() -> None:
   <pre class="cmd">git clone https://github.com/hadangs516/magamjigi
 cd magamjigi &amp;&amp; pip install -r requirements.txt
 python -m magamjigi replay data/events/E1_C101_notice_update.json
-python -m magamjigi replay --all          # 8건 (E2·E3은 모델 호출 없이 침묵)
+python -m magamjigi replay --all          # 9건 (E2·E3은 모델 호출 없이 침묵)
+python -m magamjigi plan data/events/E1_C101_notice_update.json   # 지금 할 일(모델 0회)
+python -m magamjigi eval --gate-only     # 관문 12건 즉시 채점(모델 0회)
 python -m magamjigi resolve &lt;run_id&gt; &lt;ticket&gt; --reject   # 승인 거절</pre>
   <p class="sub">기본값은 무료·익명 OpenAI 호환 엔드포인트라 키 없이 바로 돕니다. OpenAI·Ollama 등 원하는 모델로 바꿀 수 있습니다.
-  테스트는 <code>pytest -q</code> → 14 passed.</p>
+  테스트는 <code>pytest -q</code> → 21 passed.</p>
 </div></section>
 
 <footer><div class="wrap">

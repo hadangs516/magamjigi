@@ -1,0 +1,14 @@
+{
+  "run_id": "20261211-221448-E7-3rd",
+  "event_id": "E7",
+  "contest_id": "C-105",
+  "gate_code": "personalization-replay",
+  "gate_reason": "선호 변경에 따른 판단 차이를 확인하기 위한 재생입니다.",
+  "decision": "action",
+  "reason": "신규 공모전이며 변경된 선호에서 참가비 3만 원이 허용되어 참가비 기준으로 제외되지 않습니다. 자격과 생성형 AI 규정도 사용자의 제외 조건에 해당하지 않아 실질적인 참여 가능성이 있습니다.",
+  "artifacts": [
+    "C-105_변경사항.md"
+  ],
+  "pending": [],
+  "error": ""
+}

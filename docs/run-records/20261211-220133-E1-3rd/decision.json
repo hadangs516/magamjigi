@@ -1,0 +1,67 @@
+{
+  "decision": "action",
+  "reason": "정정 공지에서 마감 연기, A3 포스터 제출 추가, 제출 이메일 주소 명시, 생성형 AI 활용 내역 기재가 확인되어 제출 준비에 실질적 변경이 있습니다. 변경표를 저장했습니다.",
+  "evidence": [
+    "data/inbox/C-101_notice_v2.md 줄 7",
+    "data/inbox/C-101_notice_v2.md 줄 8",
+    "data/inbox/C-101_notice_v2.md 줄 9",
+    "data/inbox/C-101_notice_v2.md 줄 11"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_board",
+      "arg": "C-101"
+    },
+    {
+      "tool": "get_history",
+      "arg": "C-101"
+    },
+    {
+      "tool": "get_profile"
+    },
+    {
+      "tool": "read_notice",
+      "arg": "data/inbox/C-101_notice_v2.md"
+    },
+    {
+      "tool": "list_inbox"
+    },
+    {
+      "tool": "write_artifact",
+      "arg": "C-101_공지변경.md",
+      "bytes": 948
+    }
+  ],
+  "priority": [
+    {
+      "title": "A3 포스터 PDF 1장 만들기",
+      "why": "정정으로 새로 추가된 제출물입니다.",
+      "est_minutes": 90,
+      "due": "12-18 23:59 (D-7)",
+      "evidence": "data/inbox/C-101_notice_v2.md 줄 8",
+      "score": 6.25,
+      "blocking": false,
+      "required": true
+    },
+    {
+      "title": "제출 주소를 dataidea2026@mdeaf.or.kr 로 바꿔 메일 보내기",
+      "why": "정정으로 제출 주소가 바뀌었습니다. 이전 주소로 보내면 접수되지 않습니다.",
+      "est_minutes": 10,
+      "due": "12-18 23:59 (D-7)",
+      "evidence": "data/inbox/C-101_notice_v2.md 줄 9",
+      "score": 6.08,
+      "blocking": true,
+      "required": false
+    },
+    {
+      "title": "달력의 마감을 12-18 23:59 로 고치기",
+      "why": "마감이 4일 미뤄졌습니다. 예전 날짜로 준비하면 하루를 잃습니다.",
+      "est_minutes": 5,
+      "due": "12-18 23:59 (D-7)",
+      "evidence": "data/inbox/C-101_notice_v2.md 줄 7",
+      "score": 4.04,
+      "blocking": false,
+      "required": false
+    }
+  ]
+}

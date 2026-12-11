@@ -1,0 +1,14 @@
+{
+  "run_id": "20261211-221102-E6-3rd",
+  "event_id": "E6",
+  "contest_id": "C-105",
+  "gate_code": "new-contest",
+  "gate_reason": "C-105 는 보드에 없는 새 공지입니다.",
+  "decision": "hold",
+  "reason": "신규 공모전이지만 참가비 30,000원이 있어 사용자의 명시적 제외 선호에 해당합니다. 참가 가능 여부는 확인되지만 선호상 제외 대상이므로 사용자 판단이 필요한 건으로 기록했습니다.",
+  "artifacts": [
+    "C-105_판정.md"
+  ],
+  "pending": [],
+  "error": ""
+}
